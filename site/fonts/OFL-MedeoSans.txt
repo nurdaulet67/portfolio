@@ -1,0 +1,5 @@
+Medeo Sans — Copyright 2026 The Medeo Project Authors (https://github.com/DNFDEVS/medeo-font).
+Based on Geist (Copyright 2024 The Geist Project Authors) and Inter (Copyright 2016 The Inter Project Authors).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org

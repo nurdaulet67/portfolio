@@ -3,135 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Нурдаулет — графический дизайнер</title>
+<title>Nurdaulet — графический дизайнер</title>
 <meta name="description" content="Графический дизайнер из Алматы: SMM-визуалы, рекламные креативы и инфографика для маркетплейсов.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
-<link rel="preload" href="fonts/Unbounded-KZ-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="preload" href="fonts/MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Unbounded с добавленными казахскими буквами (лицензия OFL, см. fonts/OFL.txt) */
-@font-face{font-family:"Unbounded KZ";src:url(fonts/Unbounded-KZ-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Unbounded KZ";src:url(fonts/Unbounded-KZ-600.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Medeo Sans (OFL, см. fonts/OFL-MedeoSans.txt): переменный шрифт, все казахские буквы на месте */
+@font-face{font-family:"Medeo Sans";src:url(fonts/MedeoSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --bg:#0e0e0f;--card:#18181a;--ink:#f4f2ec;--lime:#2563ff;--lime-text:#4f8bff;
-  --ink-70:rgba(244,242,236,.7);--ink-25:rgba(244,242,236,.25);--ink-12:rgba(244,242,236,.12);
+  --bg:#0d0d0e;--surface:#151517;--surface-2:#1c1c1f;
+  --ink:#f4f2ec;--ink-70:rgba(244,242,236,.7);--ink-50:rgba(244,242,236,.5);--ink-25:rgba(244,242,236,.25);--ink-12:rgba(244,242,236,.12);--ink-08:rgba(244,242,236,.08);
+  /* Фиолетовый из логотипа. Для текста на тёмном фоне — светлее, чтобы читался */
+  --accent:#6a2bff;--accent-hover:#7c45ff;--accent-text:#a98cff;
   --gutter:clamp(16px,6.25vw,120px);
-  --t18:clamp(12px,.94vw,18px);--t20:clamp(14px,1.04vw,20px);--t22:clamp(15px,1.15vw,22px);
+  --t16:clamp(13px,.83vw,16px);--t18:clamp(14px,.94vw,18px);--t20:clamp(14px,1.04vw,20px);--t22:clamp(15px,1.15vw,22px);
   --t24:clamp(15px,1.25vw,24px);--t26:clamp(16px,1.35vw,26px);--t28:clamp(17px,1.46vw,28px);
-  --gap:clamp(12px,1.25vw,24px);--radius:clamp(18px,1.46vw,28px);
-  --display:"Unbounded KZ",system-ui,sans-serif;
+  --gap:clamp(12px,1.25vw,24px);--radius:clamp(12px,.83vw,16px);
+  --display:"Medeo Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;color:var(--ink);font-family:Onest,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3,p,figure{margin:0}
+body{margin:0;color:var(--ink);font-family:"Medeo Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2,h3,.about-text{text-wrap:balance}
+p,li{text-wrap:pretty}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
 .wrap{max-width:1920px;margin-inline:auto;padding-inline:var(--gutter)}
-.display{font-family:var(--display);font-weight:500}
-.lime{color:var(--lime-text)}
-.title{font-size:clamp(32px,4.17vw,80px);line-height:1.24;letter-spacing:-.04em}
+.display{font-family:var(--display);font-weight:600}
+.lime{color:var(--accent-text)}
+.title{font-size:clamp(34px,4.17vw,80px);line-height:1.08;letter-spacing:-.035em}
 
-/* Кнопки */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:clamp(12px,1.15vw,22px) clamp(20px,1.875vw,36px);border-radius:100px;font-size:var(--t22);font-weight:500;white-space:nowrap}
-.btn-line{border:1.5px solid var(--ink-25)}
+/* Кнопки: только смена цвета и сдвиг стрелки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;padding:clamp(12px,1.04vw,20px) clamp(20px,1.67vw,32px);border-radius:100px;font-size:var(--t20);font-weight:500;white-space:nowrap;transition:background-color .2s ease-out,border-color .2s ease-out,color .2s ease-out,transform .15s ease-out}
+.btn:active{transform:scale(.96)}
+.btn-line{border:1px solid var(--ink-25)}
 .btn-line:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.btn-lime{background:var(--lime);color:#fff}
-.btn-lime:hover{background:#fff;color:#0e0e0f}
-.btn-dark{background:var(--bg);color:var(--ink);font-size:var(--t26);padding:clamp(14px,1.46vw,28px) clamp(24px,2.29vw,44px)}
-.btn-dark:hover{background:#2a2a2d}
+.btn-lime{background:var(--accent);color:#fff}
+.btn-lime:hover{background:var(--accent-hover)}
+.btn-dark{background:var(--bg);color:var(--ink);font-size:var(--t22);padding:clamp(14px,1.25vw,24px) clamp(24px,2.08vw,40px)}
+.btn-dark:hover{background:#26262a}
+.arr{display:inline-block;transition:translate .45s var(--ease)}
 
 /* Шапка */
-.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:clamp(16px,2.29vw,44px)}
-.logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-weight:600;font-size:clamp(18px,1.35vw,26px);letter-spacing:-.02em}
-.links{display:flex;flex-wrap:wrap;gap:clamp(16px,2.5vw,48px);font-size:var(--t20);color:var(--ink-70)}
-.links a{display:inline-flex;align-items:center;min-height:44px;transition:color .2s}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:clamp(16px,1.67vw,32px)}
+.logo{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-family:var(--display);font-weight:600;font-size:clamp(18px,1.25vw,24px);letter-spacing:-.03em}
+.mark{display:block;flex:none;height:1em;width:auto;overflow:visible}
+.mark .m-leg{fill:currentColor}
+.mark .m-diag{fill:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:clamp(16px,2.5vw,48px);font-size:var(--t18);color:var(--ink-70)}
+.links a{position:relative;display:inline-flex;align-items:center;min-height:44px;transition:color .3s var(--ease)}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease)}
 .links a:hover{color:var(--ink)}
 .nav-end{display:flex;align-items:center;gap:clamp(8px,.83vw,16px)}
+.nav .btn{font-size:var(--t18)}
 
 /* Переключатель языка */
-.lang{display:inline-flex;border:1.5px solid var(--ink-25);border-radius:100px}
-.lang button{min-width:44px;min-height:41px;padding:0 clamp(8px,.73vw,14px);border:0;border-radius:100px;background:none;color:var(--ink-70);font:500 var(--t18) Onest,system-ui,sans-serif;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.lang{display:inline-flex;border:1px solid var(--ink-25);border-radius:100px;padding:2px}
+.lang button{min-width:44px;min-height:38px;padding:0 clamp(8px,.73vw,14px);border:0;border-radius:100px;background:none;color:var(--ink-70);font:500 var(--t16) "Medeo Sans",system-ui,sans-serif;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease)}
 .lang button:hover{color:var(--ink)}
-.lang button[aria-pressed="true"]{background:var(--lime);color:#fff}
-.lang button:focus-visible{outline:2px solid var(--lime-text);outline-offset:2px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}
 
 /* Первый экран */
 .hero{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(28px,2.92vw,56px);padding-top:clamp(40px,5.2vw,100px);padding-bottom:clamp(40px,3.75vw,72px)}
-.status{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 20px;border-radius:100px;background:var(--card);font-size:var(--t20);font-weight:500}
-.status img{display:block;flex:none}
-h1{font-size:clamp(36px,min(5.4vw,11vh),100px);line-height:1.02;letter-spacing:-.05em}
-h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшелендіретін» длиннее русских слов и не влезает на узких экранах */
-.h1-line{display:flex;flex-wrap:wrap;column-gap:.26em}
+.status{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 16px;border:1px solid var(--ink-12);border-radius:100px;font-size:var(--t18);color:var(--ink-70)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#3ddc84}
+h1{max-width:15em;font-size:clamp(40px,min(6vw,12vh),116px);line-height:1.02;letter-spacing:-.04em}
+h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
+.h1-line{display:flex;flex-wrap:wrap;column-gap:.24em}
 .hero-bottom{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;width:100%}
-.hero-text{flex:0 1 694px;font-size:var(--t28);line-height:1.4;color:var(--ink-70)}
-.hero-text b{font-weight:600;color:rgba(244,242,236,.85)}
-.hero-btns{display:flex;flex-wrap:wrap;gap:16px}
+.hero-text{flex:0 1 640px;font-size:var(--t24);line-height:1.5;color:var(--ink-70)}
+.hero-text b{font-weight:500;color:var(--ink)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
 
-/* Лента работ */
-.strip{--h:clamp(280px,26.04vw,500px);overflow:hidden;padding-block:40px;margin-top:-20px}
-.strip-track{display:flex;gap:var(--gap);width:max-content;animation:strip 70s linear infinite}
-.strip-track img{display:block;height:var(--h);width:auto;object-fit:cover;border-radius:var(--radius);flex:none}
+/* Заголовок: слова поднимаются по очереди */
+.w{display:inline-block;overflow:hidden;padding:0 .06em .14em 0;margin:0 -.06em -.14em 0}
+.w>span{display:inline-block;animation:wordUp 1.1s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes wordUp{from{transform:translateY(110%)}to{transform:none}}
+
+/* Лента работ: едет сама; под курсором плавно тормозит, как поезд (скрипт внизу) */
+.strip{--h:clamp(280px,26.04vw,500px);overflow:hidden;padding-block:24px;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.strip-track{display:flex;gap:var(--gap);width:max-content;animation:strip 80s linear infinite}
+.strip-track img{display:block;height:var(--h);width:auto;object-fit:cover;border-radius:var(--radius);flex:none;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
 .strip-track .s916{aspect-ratio:281/500}
 .strip-track .s45{aspect-ratio:400/500}
 .strip-track .s11{aspect-ratio:1}
 .strip-track .s169{aspect-ratio:889/500}
+.strip-track.js{animation:none;will-change:transform}
 @keyframes strip{to{transform:translateX(calc(-50% - var(--gap)/2))}}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .strip{overflow-x:auto}
-  .strip-track{animation:none}
-}
 
-/* Подпись секции */
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:var(--t18);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-70)}
-.eyebrow::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--lime-text)}
+/* Подпись секции: номер и название */
+.eyebrow{font-size:var(--t18);color:var(--accent-text)}
 
 /* Обо мне */
-.about{padding-top:clamp(64px,10.42vw,200px);padding-bottom:clamp(64px,8.33vw,160px)}
+.about{padding-top:clamp(64px,9.4vw,180px);padding-bottom:clamp(56px,6.25vw,120px);border-top:1px solid var(--ink-08)}
 .about-row{display:grid;grid-template-columns:minmax(0,500fr) minmax(0,1180fr);gap:24px 0}
-.about-row .eyebrow{align-self:start}
-.about-text{font-size:clamp(24px,2.6vw,50px);line-height:1.3;letter-spacing:-.03em}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:clamp(40px,5vw,96px)}
-.stat{position:relative;padding-top:clamp(20px,1.93vw,37px)}
-.stat-num{font-size:clamp(44px,5.42vw,104px);line-height:1.24;letter-spacing:-.04em}
-.stat-label{margin-top:20px;font-size:var(--t24);line-height:1.4;color:var(--ink-70)}
+.about-text{font-family:var(--display);font-weight:500;font-size:clamp(26px,2.6vw,50px);line-height:1.2;letter-spacing:-.03em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(40px,5vw,96px)}
+.stat{padding-top:clamp(20px,1.67vw,32px);border-top:1px solid var(--ink-12)}
+.stat-num{font-size:clamp(44px,5vw,96px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat-label{margin-top:16px;font-size:var(--t20);line-height:1.4;color:var(--ink-70)}
 
 /* Заголовок секции */
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px}
 .head .eyebrow{margin-bottom:clamp(16px,1.46vw,28px)}
-.head-text{flex:0 1 497px;font-size:var(--t24);line-height:1.4;color:var(--ink-70)}
+.head-text{flex:0 1 480px;font-size:var(--t22);line-height:1.5;color:var(--ink-70)}
 
-/* Услуги и процесс */
-.services{padding-top:clamp(56px,8.33vw,160px);padding-bottom:clamp(56px,8.33vw,160px)}
-.process{padding-top:clamp(56px,6.25vw,120px);padding-bottom:clamp(56px,8.33vw,160px)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,3.33vw,64px)}
-.card{display:flex;flex-direction:column;justify-content:space-between;gap:48px;background:var(--card);border-radius:var(--radius);padding:clamp(24px,2.08vw,40px)}
-.service{min-height:clamp(240px,20.83vw,400px)}
-.card-num{font-size:var(--t22);color:var(--ink-70)}
-.card h3{font-family:var(--display);font-weight:500;font-size:clamp(20px,1.67vw,32px);line-height:1.2;letter-spacing:-.02em}
-.card p:last-child{margin-top:16px;font-size:clamp(15px,1.12vw,22px);line-height:1.4;color:var(--ink-70)}
-.card-lime{background:var(--lime);color:#fff}
-.card-lime .card-num,.card-lime p:last-child{color:#fff}
-.step{justify-content:flex-start;gap:clamp(32px,2.92vw,56px);padding-bottom:clamp(24px,2.29vw,44px)}
-.step-num{font-family:var(--display);font-weight:500;font-size:clamp(36px,2.92vw,56px);line-height:1.24;color:var(--lime-text)}
-.step p:last-child{margin-top:14px}
+/* Услуги: ровные карточки, при наведении светлеет рамка */
+.services{padding-top:clamp(56px,7.3vw,140px);padding-bottom:clamp(56px,7.3vw,140px)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(32px,3.33vw,64px)}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(240px,19vw,360px);padding:clamp(22px,1.875vw,36px);border-radius:var(--radius);background:var(--surface);box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .2s ease-out,background-color .2s ease-out}
+.card-num{font-size:var(--t18);font-variant-numeric:tabular-nums;color:var(--ink-50);transition:color .2s ease-out}
+.card h3{font-family:var(--display);font-weight:600;font-size:clamp(20px,1.56vw,30px);line-height:1.15;letter-spacing:-.03em}
+.card p:last-child{margin-top:12px;font-size:var(--t18);line-height:1.5;color:var(--ink-70)}
+
+/* Процесс: простой список без карточек */
+.process{padding-top:clamp(56px,6.25vw,120px);padding-bottom:clamp(56px,7.3vw,140px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px var(--gap);margin-top:clamp(32px,3.33vw,64px);padding:0;list-style:none}
+.steps li{padding-top:clamp(18px,1.46vw,28px);border-top:1px solid var(--ink-12)}
+.step-num{font-size:var(--t18);font-variant-numeric:tabular-nums;color:var(--accent-text)}
+.steps h3{margin-top:clamp(24px,2.5vw,48px);font-family:var(--display);font-weight:600;font-size:clamp(20px,1.56vw,30px);letter-spacing:-.03em}
+.steps h3+p{margin-top:12px;font-size:var(--t18);line-height:1.5;color:var(--ink-70)}
 
 /* Кейсы */
-.cases{padding-top:clamp(56px,8.33vw,160px);padding-bottom:clamp(56px,6.25vw,120px)}
-.case,.others{margin-top:clamp(64px,6.25vw,120px)}
-.case-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:clamp(0px,2.55vw,49px)}
-.case-kind{font-size:var(--t22);color:var(--ink-70)}
-.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.tags li{padding:clamp(7px,.57vw,11px) clamp(12px,.99vw,19px);border:1.5px solid var(--ink-25);border-radius:100px;font-size:var(--t18);color:var(--ink-70)}
-.case-title{margin-top:clamp(16px,1.46vw,28px);font-size:clamp(38px,6.25vw,120px);line-height:1.24;letter-spacing:-.04em}
-.brief{display:grid;grid-template-columns:minmax(0,418fr) minmax(0,590fr) minmax(0,485fr);gap:24px clamp(32px,4.95vw,95px);margin-top:clamp(20px,2.29vw,44px);padding-bottom:clamp(8px,1.04vw,20px)}
-.brief h3{font-size:var(--t18);font-weight:400;letter-spacing:.1em;color:var(--lime-text)}
-.brief p{margin-top:14px;font-size:var(--t26);line-height:1.4;color:var(--ink)}
-.caption{display:flex;align-items:baseline;gap:20px;padding-top:24px;margin-top:var(--gap);margin-bottom:var(--gap);font-size:var(--t22);color:var(--ink-70)}
-.caption span{font-size:var(--t20);color:var(--lime-text)}
+.cases{padding-top:clamp(56px,7.3vw,140px);padding-bottom:clamp(56px,6.25vw,120px);border-top:1px solid var(--ink-08)}
+.case,.others{margin-top:clamp(72px,7.3vw,140px)}
+.case-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:clamp(20px,1.67vw,32px);border-top:1px solid var(--ink-12)}
+.case-kind{font-size:var(--t18);color:var(--ink-70)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{padding:clamp(6px,.47vw,9px) clamp(12px,.83vw,16px);border:1px solid var(--ink-12);border-radius:100px;font-size:var(--t16);color:var(--ink-70)}
+.case-title{margin-top:clamp(20px,2.08vw,40px);font-size:clamp(42px,6.25vw,120px);line-height:1.02;letter-spacing:-.04em}
+.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(32px,4.17vw,80px);margin-top:clamp(28px,2.92vw,56px);padding-bottom:clamp(8px,1.04vw,20px)}
+.brief h3{font-size:var(--t16);font-weight:500;letter-spacing:.08em;color:var(--accent-text)}
+.brief p{margin-top:12px;font-size:var(--t22);line-height:1.5;color:var(--ink)}
+.caption{display:flex;align-items:baseline;gap:16px;padding-top:24px;margin-top:clamp(24px,2.5vw,48px);margin-bottom:var(--gap);font-size:var(--t20);color:var(--ink-70)}
+.caption span{font-size:var(--t16);font-variant-numeric:tabular-nums;color:var(--accent-text)}
 .grid{display:grid;gap:var(--gap)}
 .grid + .grid,.grid + .work,.work + .grid{margin-top:var(--gap)}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -139,211 +149,86 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bento-sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.work{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--card)}
-.work img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.006)}
-.work.missing::after{content:attr(data-file);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:var(--t18);color:var(--ink-70);overflow-wrap:anywhere}
+/* Работы: при наведении слегка приближаются и наклоняются к курсору */
+.work{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
+.work{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.work img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.work::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.work.missing::before{content:attr(data-file);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:var(--t18);color:var(--ink-70);overflow-wrap:anywhere}
 .r45{aspect-ratio:4/5}.r916{aspect-ratio:402/715}.r11{aspect-ratio:1}.r169{aspect-ratio:16/9}
 .r-wide{aspect-ratio:1680/782}.r-banner{aspect-ratio:1680/276}.r-tall{aspect-ratio:544/1224}
 .bento-sm .work{aspect-ratio:402/505.5}
 .bento > .work{height:100%}
-.others-head{padding-top:clamp(0px,2.55vw,49px);margin-bottom:clamp(28px,2.5vw,48px)}
+.others-head{padding-top:clamp(20px,1.67vw,32px);margin-bottom:clamp(28px,2.5vw,48px);border-top:1px solid var(--ink-12)}
 
-/* Контакты */
-.contact{padding-bottom:clamp(32px,3.33vw,64px)}
-.cta{background:var(--lime);color:#fff;border-radius:clamp(24px,2.5vw,48px);padding:clamp(28px,5vw,96px) clamp(20px,5vw,96px) clamp(28px,4.17vw,80px)}
-.cta .eyebrow{color:#fff}
-.cta .eyebrow::before{background:#fff}
-.cta h2{margin-top:clamp(28px,2.92vw,56px);font-size:clamp(34px,6.25vw,120px);line-height:1.09;letter-spacing:-.04em}
-.cta h2:lang(kk){font-size:clamp(30px,6.25vw,120px)} /* «талқылайық» не влезает на узких экранах */
+/* Контакты: сплошной фиолетовый — единственное большое цветовое пятно на странице */
+.contact{padding-bottom:clamp(24px,2.5vw,48px)}
+.cta{background:var(--accent);color:#fff;border-radius:clamp(16px,1.25vw,24px);padding:clamp(28px,5vw,96px) clamp(20px,5vw,96px) clamp(28px,4.17vw,80px)}
+.cta .eyebrow{color:rgba(255,255,255,.8)}
+.cta h2{margin-top:clamp(28px,2.92vw,56px);font-size:clamp(36px,6.25vw,120px);line-height:1.02;letter-spacing:-.04em}
+.cta h2:lang(kk){font-size:clamp(30px,6.25vw,120px)}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(28px,2.92vw,56px)}
-.cta-row p{flex:0 1 435px;font-size:var(--t28);line-height:1.4}
+.cta-row p{flex:0 1 435px;font-size:var(--t24);line-height:1.5}
 .cta-row b{font-weight:600}
 .cta-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:clamp(28px,2.92vw,56px);padding-top:clamp(28px,2.92vw,56px);border-top:1px solid rgba(255,255,255,.25)}
-.cta-links span{display:block;font-size:var(--t20);color:#fff}
-.cta-links a{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-family:var(--display);font-weight:500;font-size:clamp(14px,1.56vw,30px);overflow-wrap:anywhere}
-.cta-links a:hover{text-decoration:underline}
-.cta-links a:focus-visible{outline-color:#fff}
+.cta-links span{display:block;font-size:var(--t18);color:rgba(255,255,255,.8)}
+.cta-links a{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-family:var(--display);font-weight:600;font-size:clamp(16px,1.67vw,32px);letter-spacing:-.02em;overflow-wrap:anywhere}
+.cta-links a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.cta a:focus-visible{outline-color:#fff}
 
 /* Подвал */
-.footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:clamp(16px,1.56vw,30px) clamp(24px,2.5vw,48px);font-size:var(--t20);color:var(--ink-70)}
-.footer a{display:inline-flex;align-items:center;min-height:44px}
+.footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:clamp(16px,1.56vw,30px) clamp(24px,2.5vw,48px);font-size:var(--t18);color:var(--ink-50)}
+.footer a{display:inline-flex;align-items:center;gap:.35em;min-height:44px;transition:color .3s var(--ease)}
 .footer a:hover{color:var(--ink)}
-
-/* Анимации */
-:root{--ease:cubic-bezier(.22,1,.36,1);--cell:clamp(48px,4.17vw,80px);--line:rgba(244,242,236,.0225);--glow:0 0 0 1.5px rgba(79,139,255,.9),0 0 32px rgba(37,99,255,.5)}
-
-/* Фон: сетка и свечение */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg-grid{position:absolute;inset:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:var(--cell) var(--cell)}
-.bg-blob{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(37,99,255,.22),transparent);will-change:transform}
-.b1{top:-26vmax;left:-14vmax;animation:drift1 24s ease-in-out infinite alternate}
-.b2{top:18vh;right:-24vmax;background:radial-gradient(closest-side,rgba(92,84,255,.17),transparent);animation:drift2 30s ease-in-out infinite alternate}
-.b3{bottom:-34vmax;left:18vw;background:radial-gradient(closest-side,rgba(40,140,255,.15),transparent);animation:drift3 36s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(16vw,14vh) scale(1.12)}}
-@keyframes drift2{to{transform:translate(-18vw,-12vh) scale(.92)}}
-@keyframes drift3{to{transform:translate(14vw,-16vh) scale(1.15)}}
-.progress{position:fixed;inset:0 0 auto;z-index:10;height:3px;display:none;transform-origin:0 50%;background:linear-gradient(90deg,var(--lime),#8fb6ff)}
-
-/* Заголовок первого экрана: слова выезжают снизу */
-.w{display:inline-block;overflow:hidden;padding:0 .08em .16em 0;margin:0 -.08em -.16em 0}
-.w>span{display:inline-block;animation:wordUp 1.15s var(--ease) both}
-.w:nth-child(2)>span{animation-delay:.09s}
-.h1-line:nth-child(2) .w:nth-child(1)>span{animation-delay:.2s}
-.h1-line:nth-child(2) .w:nth-child(2)>span{animation-delay:.3s}
-.h1-line:first-child .lime-flow>span{animation-delay:0s,1.4s}
-@keyframes wordUp{from{transform:translateY(112%) rotate(5deg)}to{transform:none}}
-.lime-flow>span{color:transparent;background:linear-gradient(100deg,#4f8bff 20%,#b4cdff 42%,#4f8bff 64%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:wordUp 1.15s var(--ease) .3s both,flow 7s ease-in-out 1.4s infinite}
-@keyframes flow{50%{background-position:100% 0}}
-
-/* Плашка статуса и точки */
-.status,.card{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.11),inset 0 1px 0 rgba(255,255,255,.16),0 18px 44px rgba(0,0,0,.28)}
-.status img,.status i,.eyebrow::before{border-radius:50%;animation:ping 2.6s ease-out infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,139,255,.65)}70%,100%{box-shadow:0 0 0 9px rgba(79,139,255,0)}}
-.cta .eyebrow::before{animation-name:pingWhite}
-@keyframes pingWhite{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
-
-/* Меню и ссылки */
-.links a{position:relative}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1.5px;background:var(--lime-text);transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease)}
-.links a,.footer a{transition:color .3s var(--ease)}
-.footer a{gap:.35em}
-.arr{display:inline-block;transition:translate .45s var(--ease)}
-
-/* Кнопки: блик, магнит и пульс */
-.btn{position:relative;overflow:hidden;isolation:isolate;gap:.35em;transition:background-color .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease),transform .45s var(--ease),translate .35s var(--ease)}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-110%);transition:transform .9s var(--ease)}
-.btn:active{transform:scale(.97)}
-.btn-lime{animation:btnPulse 3.2s ease-in-out infinite}
-.btn-lime:hover{animation-play-state:paused}
-@keyframes btnPulse{50%{box-shadow:0 0 34px rgba(37,99,255,.65)}}
-
-/* Карточки: стекло, подсветка за курсором и наклон */
-.card,.work{--ty:0px;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty))}
-.card,.work,.status,.strip-track img{position:relative;transition:box-shadow .5s var(--ease),transform .4s var(--ease)}
-.card>*{position:relative;z-index:1}
-.card::before,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
-.card::before{background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),rgba(79,139,255,.2),transparent 72%)}
-.card::after{padding:1.5px;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#9dbfff,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.card-lime{background:linear-gradient(135deg,#2563ff,#1c50e6 55%,#2563ff) 0 0/220% 220%;-webkit-backdrop-filter:none;backdrop-filter:none;animation:cardFlow 9s ease-in-out infinite}
-.card-lime::before{background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.16),transparent 72%)}
-.card-lime::after{background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#fff,transparent 75%)}
-@keyframes cardFlow{50%{background-position:100% 100%}}
-.card h3,.card-num,.step-num,.card p:last-child{transition:translate .55s var(--ease),color .4s var(--ease),text-shadow .5s var(--ease)}
-.tags li{transition:border-color .5s var(--ease),box-shadow .5s var(--ease),color .5s var(--ease),translate .4s var(--ease)}
-
-/* Работы: блик по диагонали */
-.work::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.13) 50%,transparent 75%);opacity:0;transform:translateX(-100%);transition:transform 2.2s cubic-bezier(.3,0,.25,1),opacity .9s ease}
-.work img{transition:transform 1.2s var(--ease)}
-
-/* Лента растворяется по краям */
-.strip{-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
-
-/* Линия над цифрами */
-.stat::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,var(--lime-text),var(--ink-12) 45%);transform-origin:0 50%}
-
-/* Блок контактов: живой фон */
-.cta{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 110px rgba(37,99,255,.28)}
-.cta::before{content:"";position:absolute;z-index:-1;width:70%;aspect-ratio:1;top:-40%;right:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,40,170,.7),transparent);animation:drift2 18s ease-in-out infinite alternate}
 
 @media (hover:hover){
   .links a:hover::after{transform:scaleX(1);transform-origin:0 50%}
-  a:hover .arr-up{translate:0 -5px}
   a:hover .arr{translate:3px -3px}
-  .btn:hover::before{transform:translateX(110%)}
-  .card:hover,.status:hover{z-index:1;box-shadow:var(--glow)}
-  .work:hover,.strip-track img:hover{z-index:1;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 18px rgba(255,255,255,.1)}
-  .work:hover,.card:hover{--ty:-6px}
+  a:hover .arr-up{translate:0 -4px}
+  .card:hover{box-shadow:0 0 0 1px rgba(255,255,255,.16);background:var(--surface-2)}
+  .card:hover .card-num{color:var(--accent-text)}
+  .work:hover{z-index:1}
   .work:hover img{transform:scale(1.03)}
-  .work:hover::before{opacity:1;transform:translateX(100%)}
-  .card:hover::before,.card:hover::after{opacity:1}
-  .card:hover h3{translate:0 -4px}
-  .card:hover .card-num{translate:6px 0;color:var(--lime-text)}
-  .card-lime:hover .card-num{color:#fff}
-  .card:hover p:last-child{color:var(--ink)}
-  .card-lime:hover p:last-child{color:#fff}
-  .card:hover .step-num{translate:0 -4px;text-shadow:0 0 26px rgba(79,139,255,.75)}
-  .tags li:hover{translate:0 -2px;border-color:var(--lime-text);color:var(--ink);box-shadow:0 0 16px rgba(37,99,255,.45)}
 }
 
-/* Появление при загрузке */
-@keyframes load{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
-.nav,.hero>:not(h1),.strip{animation:load 1s var(--ease) both}
-.hero-bottom{animation-delay:.45s}
-.strip{animation-delay:.6s}
-
-/* Появление при прокрутке */
-@keyframes rise{from{opacity:0;translate:0 48px}to{opacity:1;translate:0 0}}
-@keyframes wipe{from{clip-path:inset(-10% 100% -20% 0)}to{clip-path:inset(-10% -5% -20% 0)}}
-@keyframes slideIn{from{opacity:0;translate:7vw 0}to{opacity:1;translate:0 0}}
-@keyframes pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
-@keyframes draw{from{scale:0 1}to{scale:1 1}}
-@keyframes wordLit{from{opacity:.16}to{opacity:1}}
-@keyframes prog{from{scale:0 1}to{scale:1 1}}
-@keyframes bgOut{to{opacity:0}}
+/* Появление: при загрузке и при прокрутке, один спокойный подъём */
+@keyframes load{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+.nav,.hero>:not(h1),.strip{animation:load .9s var(--ease) both}
+.hero-bottom{animation-delay:.35s}
+.strip{animation-delay:.5s}
+@keyframes rise{from{opacity:0;translate:0 32px}to{opacity:1;translate:0 0}}
 @supports (animation-timeline:view()){
-  .progress{display:block;animation:prog linear both;animation-timeline:scroll(root)}
-  /* Свечение и сетка гаснут за блоком услуг: дальше работы идут на ровном тёмном фоне */
-  body{timeline-scope:--services}
-  .services{view-timeline:--services block}
-  .bg{animation:bgOut linear both;animation-timeline:--services;animation-range:cover 0% cover 100%}
-  .eyebrow,.stat,.head-text,.card,.case-top,.brief>div,.caption,.work,.cta,.cta-row,.cta-links{animation:rise linear both;animation-timeline:view();animation-range:entry 0px entry 220px}
-  .title{animation:wipe linear both;animation-timeline:view();animation-range:entry 0px entry 280px}
-  .case-title,.stat-num{animation:slideIn linear both;animation-timeline:view();animation-range:entry 0px cover 34%}
-  .tags li{animation:pop linear both;animation-timeline:view();animation-range:entry 20px entry 170px}
-  .tags li:nth-child(2){animation-range:entry 50px entry 200px}
-  .tags li:nth-child(3){animation-range:entry 80px entry 230px}
-  .stat::before{animation:draw linear both;animation-timeline:view();animation-range:entry 0px cover 42%}
-  .cards .card:nth-child(2),.g3>.work:nth-child(2),.g4>.work:nth-child(2),.g2>.work:nth-child(2),.bento-sm>.work:nth-child(2),.brief>div:nth-child(2),.stat:nth-child(2){animation-range:entry 40px entry 260px}
-  .cards .card:nth-child(3),.g3>.work:nth-child(3),.g4>.work:nth-child(3),.bento-sm>.work:nth-child(3),.brief>div:nth-child(3){animation-range:entry 80px entry 300px}
-  .cards .card:nth-child(4),.g4>.work:nth-child(4),.bento-sm>.work:nth-child(4){animation-range:entry 120px entry 340px}
-  .card-lime{animation:rise linear both,cardFlow 9s ease-in-out infinite;animation-timeline:view(),auto;animation-range:entry 0px entry 220px,normal}
-  .cta-row{animation-range:entry 40px entry 260px}
-  .cta-links{animation-range:entry 0px entry 180px}
-  .about-text{view-timeline:--about block}
-  .aw{animation:wordLit linear both;animation-timeline:--about}
-  .aw:nth-child(1){animation-range:cover 8% cover 16%}
-  .aw:nth-child(2){animation-range:cover 10% cover 18%}
-  .aw:nth-child(3){animation-range:cover 12% cover 20%}
-  .aw:nth-child(4){animation-range:cover 14% cover 22%}
-  .aw:nth-child(5){animation-range:cover 16% cover 24%}
-  .aw:nth-child(6){animation-range:cover 18% cover 26%}
-  .aw:nth-child(7){animation-range:cover 20% cover 28%}
-  .aw:nth-child(8){animation-range:cover 22% cover 30%}
-  .aw:nth-child(9){animation-range:cover 24% cover 32%}
-  .aw:nth-child(10){animation-range:cover 26% cover 34%}
-  .aw:nth-child(11){animation-range:cover 28% cover 36%}
-  .aw:nth-child(12){animation-range:cover 29% cover 37%}
-  .aw:nth-child(13){animation-range:cover 30% cover 38%}
-  .aw:nth-child(14){animation-range:cover 32% cover 40%}
-  .aw:nth-child(15){animation-range:cover 34% cover 42%}
-  .aw:nth-child(16){animation-range:cover 36% cover 44%}
-  .aw:nth-child(17){animation-range:cover 38% cover 46%}
-  .aw:nth-child(18){animation-range:cover 40% cover 48%}
+  .eyebrow,.about-text,.stat,.head,.card,.steps li,.case-top,.case-title,.brief,.caption,.work,.cta{animation:rise linear both;animation-timeline:view();animation-range:entry 0px entry 200px}
+  .head .eyebrow{animation:none}
+  .cards .card:nth-child(2),.steps li:nth-child(2),.g3>.work:nth-child(2),.g4>.work:nth-child(2),.g2>.work:nth-child(2),.bento-sm>.work:nth-child(2),.stat:nth-child(2){animation-range:entry 30px entry 230px}
+  .cards .card:nth-child(3),.steps li:nth-child(3),.g3>.work:nth-child(3),.g4>.work:nth-child(3),.bento-sm>.work:nth-child(3),.stat:nth-child(3){animation-range:entry 60px entry 260px}
+  .cards .card:nth-child(4),.steps li:nth-child(4),.g4>.work:nth-child(4),.bento-sm>.work:nth-child(4){animation-range:entry 90px entry 290px}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .lime-flow>span{color:var(--lime-text);background:none}
+  .strip{overflow-x:auto}
 }
 
 @media (max-width:1100px){
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-row{grid-template-columns:1fr}
   .about-br{display:none}
   .brief{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .links{order:3;width:100%}
-  .cards,.stats,.bento,.g3,.g2{grid-template-columns:1fr}
+  .cards,.steps,.stats,.bento,.g3,.g2{grid-template-columns:1fr}
+  .card{min-height:0}
   .cta-links{grid-template-columns:1fr}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bento > .work{height:auto;aspect-ratio:4/5}
   .r-tall{aspect-ratio:544/1224}
   .btn{white-space:normal;text-align:center}
   .hero-btns,.hero-btns .btn,.cta-row .btn{width:100%}
-  h1:lang(kk){font-size:clamp(24px,7.5vw,40px)}
+  h1:lang(kk){font-size:clamp(28px,8vw,44px)}
 }
 @media (max-width:480px){
-  /* Логотип и переключатель в одну строку: кнопка дублирует пункт меню и кнопку на первом экране */
   .nav .btn{display:none}
 }
 </style>
@@ -369,7 +254,7 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
 <div class="progress" aria-hidden="true"></div>
 
 <header class="wrap nav">
-  <a class="logo" href="#top">Нурдаулет</a>
+  <a class="logo" href="#top"><svg class="mark" viewBox="200 340 624 344" aria-hidden="true" focusable="false"><path class="m-leg" d="M209.66 672L297.06 431.88A112 112 0 0 1 312.6 403.11L408.75 499.26L345.87 672Z"/><path class="m-leg" d="M678.13 352L814.34 352L726.94 592.12A112 112 0 0 1 711.4 620.89L615.25 524.74Z"/><path class="m-diag" d="M312.6 403.11A112 112 0 0 1 481.5 390.99L711.4 620.89A112 112 0 0 1 542.5 633.01Z"/></svg><span>Nurdaulet</span></a>
   <nav class="links" aria-label="Основное меню">
     <a href="#about">Обо мне</a>
     <a href="#services">Услуги</a>
@@ -387,10 +272,10 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
 
 <main>
 <section class="wrap hero">
-  <p class="status"><img src="images/dot.svg" alt="" width="10" height="10">Открыт для новых проектов</p>
-  <h1 class="display"><span class="h1-line"><span class="w"><span>Дизайн,</span></span> <span class="w"><span>который</span></span></span> <span class="h1-line"><span class="w"><span>выделяет</span></span> <span class="w lime-flow"><span>ваш бренд</span></span></span></h1>
+  <p class="status"><i class="dot" aria-hidden="true"></i>Открыт для новых проектов</p>
+  <h1 class="display"><span class="h1-line"><span class="w" style="--i:0"><span>Дизайн</span></span> <span class="w" style="--i:1"><span>для</span></span> <span class="w" style="--i:2"><span>соцсетей,</span></span></span> <span class="h1-line"><span class="w" style="--i:3"><span>рекламы</span></span> <span class="w" style="--i:4"><span>и</span></span> <span class="w" style="--i:5"><span>маркетплейсов<span class="lime">.</span></span></span></span></h1>
   <div class="hero-bottom">
-    <p class="hero-text">Всем привет, я <b>Нурдаулет</b>, Графический Дизайнер. Делаю SMM-визуалы, рекламные креативы и инфографики для маркетплейсов e-commerce.</p>
+    <p class="hero-text">Я <b>Нурдаулет</b>, графический дизайнер из Алматы. Делаю SMM-визуалы, рекламные креативы и карточки товаров, которые понятны с первого взгляда.</p>
     <div class="hero-btns">
       <a class="btn btn-lime" href="#contact">Обсудить проект <span class="arr">↗</span></a>
       <a class="btn btn-line" href="#cases">Смотреть кейсы</a>
@@ -423,8 +308,9 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
     <p class="display about-text"><span class="aw">Помогаю </span><span class="aw">бизнесу </span><span class="aw">выглядеть </span><span class="aw">убедительно </span><span class="aw">в </span><span class="aw">соцсетях </span><span class="aw">— </span><span class="aw">чтобы </span><span class="aw">клиент </span><span class="aw">понял </span><span class="aw">предложение </span><br class="about-br"><span class="aw lime">с </span><span class="aw lime">первого </span><span class="aw lime">взгляда </span><span class="aw">и </span><span class="aw">захотел </span><span class="aw">написать.</span></p>
   </div>
   <div class="stats">
-    <div class="stat"><p class="display stat-num">2 года</p><p class="stat-label">в графическом дизайне — с 2024</p></div>
-    <div class="stat"><p class="display stat-num">24 ч</p><p class="stat-label">отвечаю на заявки в течение дня</p></div>
+    <div class="stat"><p class="display stat-num">2,5 года</p><p class="stat-label">в графическом дизайне — с 2024</p></div>
+    <div class="stat"><p class="display stat-num">30+</p><p class="stat-label">брендов: образование, туризм, недвижимость и e‑commerce</p></div>
+    <div class="stat"><p class="display stat-num">1&nbsp;000+</p><p class="stat-label">макетов: карусели, баннеры, карточки товаров и лендинги</p></div>
   </div>
 </section>
 
@@ -437,10 +323,10 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
     <p class="head-text">Беру задачу целиком: от идеи и структуры до готовых макетов под все форматы.</p>
   </div>
   <div class="cards">
-    <article class="card service card-lime"><p class="card-num">01</p><div><h3>SMM-дизайн</h3><p>Карусели, посты и сторис в едином стиле бренда.</p></div></article>
+    <article class="card service"><p class="card-num">01</p><div><h3>SMM-дизайн</h3><p>Карусели, посты и сторис в едином стиле бренда.</p></div></article>
     <article class="card service"><p class="card-num">02</p><div><h3>Рекламные креативы</h3><p>Баннеры для таргета, которые считываются за секунду.</p></div></article>
     <article class="card service"><p class="card-num">03</p><div><h3>Инфографика</h3><p>Карточки товаров для Kaspi, Wildberries и Ozon.</p></div></article>
-    <article class="card service"><p class="card-num">04</p><div><h3>Презентации и печать</h3><p>Презентации, чек-листы, листовки и наружная реклама.</p></div></article>
+    <article class="card service"><p class="card-num">04</p><div><h3>Лендинги, логотипы и презентации</h3><p>Дизайн лендингов, логотипы, презентации, листовки и наружная реклама.</p></div></article>
   </div>
 </section>
 
@@ -461,7 +347,7 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
     <div class="brief">
       <div><h3>ЗАДАЧА</h3><p>Создавать визуальный контент для продвижения курсов подготовки к ҰБТ по математике.</p></div>
       <div><h3>РЕШЕНИЕ</h3><p>2 года разрабатывал дизайн всех графических публикаций Instagram: каруселей и рекламных креативов в едином стиле.</p></div>
-      <div><h3>РЕЗУЛЬТАТ</h3><p>Сформирован узнаваемый стиль публикаций. За время сотрудничества аккаунт вырос до 12 000 подписчиков.</p></div>
+      <div><h3>РЕЗУЛЬТАТ</h3><p>370+ каруселей в едином узнаваемом стиле. За время сотрудничества аккаунт вырос до 12 000 подписчиков.</p></div>
     </div>
     <p class="caption"><span>01</span>Карусель-посты</p>
     <div class="grid bento">
@@ -514,7 +400,7 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
       <p class="case-kind">03 / Маркетплейсы</p>
       <ul class="tags"><li>Инфографика</li><li>Карточки товаров</li><li>E-commerce</li></ul>
     </div>
-    <h3 class="display case-title">Infographics</h3>
+    <h3 class="display case-title">Инфографика</h3>
     <div class="brief">
       <div><h3>ЗАДАЧА</h3><p>Создать карточки товаров, которые сразу показывают главные преимущества техники.</p></div>
       <div><h3>РЕШЕНИЕ</h3><p>Серии из трёх карточек: обложка с ключевыми характеристиками, польза для покупателя и детали.</p></div>
@@ -595,18 +481,18 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
       <h2 class="display title">Как я работаю</h2>
     </div>
   </div>
-  <div class="cards">
-    <article class="card step"><p class="step-num">01</p><div><h3>Бриф</h3><p>Обсуждаем задачу, пожелания, детали проекта и сроки.</p></div></article>
-    <article class="card step"><p class="step-num">02</p><div><h3>Концепция</h3><p>Подбираю визуальное направление и подходящие референсы.</p></div></article>
-    <article class="card step"><p class="step-num">03</p><div><h3>Дизайн</h3><p>Разрабатываю дизайны с учётом всех требований и пожеланий.</p></div></article>
-    <article class="card step"><p class="step-num">04</p><div><h3>Сдача</h3><p>Вношу необходимые правки и сдаю готовый дизайн в срок.</p></div></article>
-  </div>
+  <ol class="steps">
+    <li><p class="step-num">01</p><h3>Бриф</h3><p>Обсуждаем задачу, пожелания, детали проекта и сроки.</p></li>
+    <li><p class="step-num">02</p><h3>Концепция</h3><p>Подбираю визуальное направление и подходящие референсы.</p></li>
+    <li><p class="step-num">03</p><h3>Дизайн</h3><p>Разрабатываю дизайны с учётом всех требований и пожеланий.</p></li>
+    <li><p class="step-num">04</p><h3>Сдача</h3><p>Вношу необходимые правки и сдаю готовый дизайн в срок.</p></li>
+  </ol>
 </section>
 
 <section class="wrap contact" id="contact">
   <div class="cta">
     <p class="eyebrow">Контакты</p>
-    <h2 class="display">Есть проект? Давайте обсудим</h2>
+    <h2 class="display">Есть проект?<br>Давайте обсудим</h2>
     <div class="cta-row">
       <p><b>Напишите</b> — отвечу в течение дня и предложу формат работы.</p>
       <a class="btn btn-dark" href="https://t.me/nurdqulet" target="_blank" rel="noopener">Написать в Telegram <span class="arr">↗</span></a>
@@ -620,41 +506,59 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
 </main>
 
 <footer class="wrap footer">
-  <p>© 2026 Нурдаулет</p>
+  <p>© 2026 Nurdaulet</p>
   <p>Алматы, Казахстан</p>
   <a href="#top">Наверх <span class="arr arr-up">↑</span></a>
 </footer>
 
-<script>
-  // Наклон карточек и магнитные кнопки. Только для мыши.
-  (function () {
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || still) return;
 
-    document.querySelectorAll('.card,.work').forEach(function (el) {
+<script>
+  // Лента работ: скорость плавно падает до нуля под курсором и так же плавно возвращается.
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var strip = document.querySelector('.strip'), track = strip && strip.querySelector('.strip-track');
+    if (!track) return;
+    var LOOP_SECONDS = 80, INERTIA = .45; // INERTIA — сколько секунд «тянется» разгон и торможение
+    var x = 0, v = 0, target = 1, loop = 0, last = 0;
+    function measure() {
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      loop = track.scrollWidth / 2 + gap / 2;
+    }
+    function frame(t) {
+      var dt = last ? Math.min((t - last) / 1000, .1) : 0;
+      last = t;
+      v += (target - v) * (1 - Math.exp(-dt / INERTIA));
+      if (loop) {
+        x -= v * loop / LOOP_SECONDS * dt;
+        if (x <= -loop) x += loop;
+        track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      }
+      requestAnimationFrame(frame);
+    }
+    track.classList.add('js');
+    measure();
+    v = 1;
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    strip.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') target = 0; });
+    strip.addEventListener('pointerleave', function () { target = 1; });
+    requestAnimationFrame(frame);
+  })();
+
+  // Работы наклоняются к курсору. Только для мыши и без «уменьшенного движения».
+  (function () {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.work').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
-        var x = e.clientX - r.left, y = e.clientY - r.top;
-        var max = Math.min(6, 1800 / r.width);
-        el.style.setProperty('--x', x + 'px');
-        el.style.setProperty('--y', y + 'px');
-        el.style.setProperty('--ry', ((x / r.width - .5) * max).toFixed(2) + 'deg');
-        el.style.setProperty('--rx', ((.5 - y / r.height) * max).toFixed(2) + 'deg');
+        var max = Math.min(5, 1600 / r.width);
+        el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * max).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * max).toFixed(2) + 'deg');
       });
       el.addEventListener('pointerleave', function () {
         el.style.setProperty('--rx', '0deg');
         el.style.setProperty('--ry', '0deg');
       });
-    });
-
-    document.querySelectorAll('.btn').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
-        el.style.translate = (dx * .14).toFixed(1) + 'px ' + (dy * .22).toFixed(1) + 'px';
-      });
-      el.addEventListener('pointerleave', function () { el.style.translate = ''; });
     });
   })();
 </script>
@@ -664,7 +568,7 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
   (function () {
     var KK = {
       // Шапка и первый экран
-      'Нурдаулет — графический дизайнер': 'Нурдаулет — графикалық дизайнер',
+      'Nurdaulet — графический дизайнер': 'Nurdaulet — графикалық дизайнер',
       'Графический дизайнер из Алматы: SMM-визуалы, рекламные креативы и инфографика для маркетплейсов.': 'Алматыдағы графикалық дизайнер: SMM-визуалдар, жарнамалық креативтер және маркетплейстерге арналған инфографика.',
       'Основное меню': 'Негізгі мәзір',
       'Обо мне': 'Мен туралы',
@@ -673,16 +577,16 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
       'Контакты': 'Байланыс',
       'Связаться': 'Байланысу',
       'Открыт для новых проектов': 'Жаңа жобаларға ашықпын',
-      'Всем привет, я': 'Сәлем! Менің есімім',
-      ', Графический Дизайнер. Делаю SMM-визуалы, рекламные креативы и инфографики для маркетплейсов e-commerce.': ', графикалық дизайнермін. SMM-дизайн, жарнамалық креативтер және маркетплейстердегі тауарларға арналған инфографика жасаймын.',
+      'Я': 'Сәлем! Менің есімім',
+      ', графический дизайнер из Алматы. Делаю SMM-визуалы, рекламные креативы и карточки товаров, которые понятны с первого взгляда.': ', графикалық дизайнермін. SMM-дизайн, жарнамалық креативтер және маркетплейстердегі тауарларға арналған инфографика жасаймын.',
       'Обсудить проект': 'Жобаны талқылау',
       'Смотреть кейсы': 'Кейстерді көру',
 
       // Обо мне
-      '2 года': '2 жыл',
+      '2,5 года': '2,5 жыл',
       'в графическом дизайне — с 2024': 'графикалық дизайнда — 2024 жылдан бері',
-      '24 ч': '24 сағ',
-      'отвечаю на заявки в течение дня': 'өтінімдерге бір күн ішінде жауап беремін',
+      'брендов: образование, туризм, недвижимость и e‑commerce': 'бренд: білім беру, туризм, жылжымайтын мүлік және e‑commerce',
+      'макетов: карусели, баннеры, карточки товаров и лендинги': 'макет: карусельдер, баннерлер, тауар карточкалары және лендингтер',
 
       // Услуги
       'Что я делаю': 'Не істеймін',
@@ -691,8 +595,8 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
       'Рекламные креативы': 'Жарнамалық креативтер',
       'Баннеры для таргета, которые считываются за секунду.': 'Бір қарағаннан түсінікті, таргетке арналған жарнамалық баннерлер.',
       'Карточки товаров для Kaspi, Wildberries и Ozon.': 'Kaspi, Wildberries және Ozon маркетплейстеріне арналған тауар карточкалары.',
-      'Презентации и печать': 'Презентациялар мен баспа',
-      'Презентации, чек-листы, листовки и наружная реклама.': 'Презентациялар, чек-листтер, үнпарақтар және сыртқы жарнама.',
+      'Лендинги, логотипы и презентации': 'Лендингтер, логотиптер және презентациялар',
+      'Дизайн лендингов, логотипы, презентации, листовки и наружная реклама.': 'Лендинг дизайны, логотиптер, презентациялар, үнпарақтар және сыртқы жарнама.',
 
       // Кейсы
       'Избранные работы': 'Таңдаулы жұмыстар',
@@ -703,7 +607,7 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
       'Креативы': 'Креативтер',
       'Создавать визуальный контент для продвижения курсов подготовки к ҰБТ по математике.': 'Математика пәнінен ҰБТ-ға дайындық курстарын ілгерілетуге арналған визуалды контент әзірлеу.',
       '2 года разрабатывал дизайн всех графических публикаций Instagram: каруселей и рекламных креативов в едином стиле.': '2 жыл бойы Instagram-дағы барлық графикалық жарияланымдардың дизайнын жасадым: бірыңғай стильдегі карусельдер мен жарнамалық креативтер.',
-      'Сформирован узнаваемый стиль публикаций. За время сотрудничества аккаунт вырос до 12 000 подписчиков.': 'Жарияланымдардың бірден танылатын бірегей стилі қалыптасты. Бірлесіп жұмыс істеген уақытта аккаунт 12 000 жазылушыға дейін өсті.',
+      '370+ каруселей в едином узнаваемом стиле. За время сотрудничества аккаунт вырос до 12 000 подписчиков.': 'Бірыңғай, бірден танылатын стильде 370+ карусель. Бірлесіп жұмыс істеген уақытта аккаунт 12 000 жазылушыға дейін өсті.',
       'Карусель-посты': 'Карусель-посттар',
       'Баннеры': 'Баннерлер',
       'Продавать туры на хадж и умру через соцсети и таргетированную рекламу.': 'Әлеуметтік желілер мен таргеттелген жарнама арқылы қажылық пен умра турларының сатылымын арттыруға көмектесу.',
@@ -732,7 +636,8 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
       'Вношу необходимые правки и сдаю готовый дизайн в срок.': 'Қажетті түзетулер енгізіп, дайын дизайнды уақытында тапсырамын.',
 
       // Контакты и подвал
-      'Есть проект? Давайте обсудим': 'Жобаңыз бар ма? Бірге талқылайық',
+      'Есть проект?': 'Жобаңыз бар ма?',
+      'Давайте обсудим': 'Бірге талқылайық',
       'Напишите': 'Жазыңыз',
       '— отвечу в течение дня и предложу формат работы.': '— бір күн ішінде жауап беріп, жұмыс форматын ұсынамын.',
       'Написать в Telegram': 'Telegram-ға жазу',
@@ -770,7 +675,7 @@ h1:lang(kk){font-size:clamp(24px,min(5vw,11vh),100px)} /* «ерекшеленд
 
     // Заголовки разбиты на слова для анимации, порядок слов в казахском другой — заменяем целиком.
     var KK_HTML = {
-      'h1': '<span class="h1-line"><span class="w lime-flow"><span>Брендіңізді</span></span></span> <span class="h1-line"><span class="w"><span>ерекшелендіретін</span></span> <span class="w"><span>дизайн</span></span></span>',
+      'h1': '<span class="h1-line"><span class="w" style="--i:0"><span>Әлеуметтік</span></span> <span class="w" style="--i:1"><span>желілер,</span></span> <span class="w" style="--i:2"><span>жарнама</span></span></span> <span class="h1-line"><span class="w" style="--i:3"><span>және</span></span> <span class="w" style="--i:4"><span>маркетплейстер</span></span> <span class="w" style="--i:5"><span>үшін</span></span> <span class="w" style="--i:6"><span>дизайн<span class="lime">.</span></span></span></span>',
       '.about-text': '<span class="aw">Бизнесіңізге </span><span class="aw">әлеуметтік </span><span class="aw">желілерде </span><span class="aw">сенімді </span><span class="aw">көрінуге </span><span class="aw">көмектесемін. </span><span class="aw">Клиенттер </span><span class="aw">ұсынысыңызды </span><span class="aw lime">бірден </span><span class="aw">түсініп, </span><span class="aw">сізге </span><span class="aw">хабарласқысы </span><span class="aw">келетіндей </span><span class="aw">дизайн </span><span class="aw">жасаймын.</span>'
     };
 
