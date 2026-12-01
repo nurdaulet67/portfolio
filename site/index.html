@@ -85,16 +85,19 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 .w>span{display:inline-block;animation:wordUp 1.1s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
 @keyframes wordUp{from{transform:translateY(110%)}to{transform:none}}
 
-/* Лента работ: едет сама; под курсором плавно тормозит, как поезд (скрипт внизу) */
-.strip{--h:clamp(280px,26.04vw,500px);overflow:hidden;padding-block:24px;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
-.strip-track{display:flex;gap:var(--gap);width:max-content;animation:strip 80s linear infinite}
-.strip-track img{display:block;height:var(--h);width:auto;object-fit:cover;border-radius:var(--radius);flex:none}
-.strip-track .s916{aspect-ratio:281/500}
-.strip-track .s45{aspect-ratio:400/500}
-.strip-track .s11{aspect-ratio:1}
-.strip-track .s169{aspect-ratio:889/500}
-.strip-track.js{animation:none;will-change:transform}
-@keyframes strip{to{transform:translateX(calc(-50% - var(--gap)/2))}}
+/* Стена работ: работы выгнуты, как экран вокруг зрителя, и медленно плывут за первым экраном (скрипт внизу) */
+.wall{position:absolute;top:0;left:0;right:0;height:100svh;overflow:hidden;z-index:0;pointer-events:none;perspective:700px;--ch:clamp(130px,14vw,240px);animation:wallIn 2s ease-out .2s both}
+.wall .rings{position:absolute;inset:0;opacity:.2}
+.wall .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.wall .ring img{position:absolute;top:calc(var(--ch)/-2);height:var(--ch);border-radius:var(--radius);box-shadow:0 28px 56px rgba(0,0,0,.6),0 6px 16px rgba(0,0,0,.35);backface-visibility:hidden;will-change:transform}
+/* Затемнение: края стены и низ растворяются в фоне, слева под текстом темнее — чтобы он читался */
+.wall::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(to right,rgba(13,13,14,.7) 0,rgba(13,13,14,.25) 45%,rgba(13,13,14,0) 70%),
+  radial-gradient(ellipse 75% 70% at 55% 45%,rgba(13,13,14,0) 35%,rgba(13,13,14,.65) 75%,var(--bg) 100%),
+  linear-gradient(to bottom,var(--bg) 0,rgba(13,13,14,0) 16%,rgba(13,13,14,0) 62%,var(--bg) 100%)}
+@keyframes wallIn{from{opacity:0}to{opacity:1}}
+.nav,.hero{position:relative;z-index:1}
+.hero{min-height:calc(100svh - clamp(76px,6vw,112px));justify-content:center}
 
 /* Подпись секции: номер и название */
 .eyebrow{font-size:var(--t18);color:var(--accent-text)}
@@ -149,9 +152,9 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bento-sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-/* Работы: при наведении слегка приближаются и наклоняются к курсору */
+/* Работы: при наведении приподнимаются, наклоняются к курсору и получают тонкую отстоящую обводку */
 .work{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
-.work{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.work{transform:perspective(1000px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));outline:1px solid transparent;outline-offset:4px;transition:transform .5s var(--ease),outline-color .3s ease-out}
 .work img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.006);transition:transform 1.2s var(--ease)}
 .work.missing::before{content:attr(data-file);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:var(--t18);color:var(--ink-70);overflow-wrap:anywhere}
 .r45{aspect-ratio:4/5}.r916{aspect-ratio:402/715}.r11{aspect-ratio:1}.r169{aspect-ratio:16/9}
@@ -186,15 +189,14 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
   a:hover .arr-up{translate:0 -4px}
   .card:hover{box-shadow:0 0 0 1px rgba(255,255,255,.16);background:var(--surface-2)}
   .card:hover .card-num{color:var(--accent-text)}
-  .work:hover{z-index:1}
+  .work:hover{z-index:1;--ty:-4px;outline-color:rgba(255,255,255,.28)}
   .work:hover img{transform:scale(1.03)}
 }
 
 /* Появление: при загрузке и при прокрутке, один спокойный подъём */
 @keyframes load{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
-.nav,.hero>:not(h1),.strip{animation:load .9s var(--ease) both}
+.nav,.hero>:not(h1){animation:load .9s var(--ease) both}
 .hero-bottom{animation-delay:.35s}
-.strip{animation-delay:.5s}
 @keyframes rise{from{opacity:0;translate:0 32px}to{opacity:1;translate:0 0}}
 @supports (animation-timeline:view()){
   .eyebrow,.about-text,.stat,.head,.card,.steps li,.case-top,.case-title,.brief,.caption,.work,.cta{animation:rise linear both;animation-timeline:view();animation-range:entry 0px entry 200px}
@@ -206,7 +208,6 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .strip{overflow-x:auto}
 }
 
 @media (max-width:1100px){
@@ -249,6 +250,8 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 </head>
 <body id="top">
 
+<div class="wall" aria-hidden="true"><div class="rings"></div></div>
+
 <div class="bg" aria-hidden="true">
   <div class="bg-blob b1"></div>
   <div class="bg-blob b2"></div>
@@ -287,24 +290,6 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
   </div>
 </section>
 
-<section class="strip" aria-label="Примеры работ">
-  <div class="strip-track">
-    <img class="s916" src="images/strip-1.webp" alt="Сторис с туром на умру" fetchpriority="high" decoding="async">
-    <img class="s45" src="images/strip-2.webp" alt="Рекламный креатив курса ҰБТ по математике" fetchpriority="high" decoding="async">
-    <img class="s45" src="images/strip-3.webp" alt="Креатив розыгрыша iPhone 17 и Dyson" fetchpriority="high" decoding="async">
-    <img class="s916" src="images/strip-4.webp" alt="Вертикальный рекламный макет" fetchpriority="high" decoding="async">
-    <img class="s11" src="images/strip-5.webp" alt="Инфографика для умных часов" decoding="async">
-    <img class="s45" src="images/strip-6.webp" alt="Пост о стажировке врачей в VCU" decoding="async">
-    <img class="s169" src="images/strip-7.webp" alt="Широкий рекламный макет" decoding="async">
-    <img class="s916" src="images/strip-1.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="s45" src="images/strip-2.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="s45" src="images/strip-3.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="s916" src="images/strip-4.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="s11" src="images/strip-5.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="s45" src="images/strip-6.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="s169" src="images/strip-7.webp" alt="" aria-hidden="true" decoding="async">
-  </div>
-</section>
 
 <section class="wrap about" id="about">
   <div class="about-row">
@@ -517,35 +502,65 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 
 
 <script>
-  // Лента работ: скорость плавно падает до нуля под курсором и так же плавно возвращается.
+  // Стена работ на фоне первого экрана. Работы стоят на внутренней стороне цилиндра:
+  // по краям загибаются к зрителю, в центре уходят вглубь. Все одной высоты, ширина — по пропорциям работы.
   (function () {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var strip = document.querySelector('.strip'), track = strip && strip.querySelector('.strip-track');
-    if (!track) return;
-    var LOOP_SECONDS = 80, INERTIA = .45; // INERTIA — сколько секунд «тянется» разгон и торможение
-    var x = 0, v = 0, target = 1, loop = 0, last = 0;
-    function measure() {
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      loop = track.scrollWidth / 2 + gap / 2;
+    var wall = document.querySelector('.wall'), hero = document.querySelector('.hero');
+    if (!wall) return;
+    var host = wall.querySelector('.rings');
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var WORKS = [["strip-1", 0.562], ["strip-2", 0.8], ["sigma-04", 0.795], ["info-04", 1.0], ["strip-4", 0.562], ["iqro-02", 0.8], ["other-07", 1.768], ["strip-3", 0.8], ["info-13", 1.0], ["iqro-05", 0.562], ["strip-5", 1.0], ["sigma-07", 0.562], ["strip-6", 0.8], ["info-10", 1.0], ["other-08", 0.563], ["strip-7", 1.778], ["sigma-05", 0.795], ["info-07", 1.0], ["other-02", 0.562], ["iqro-01", 0.8], ["sigma-08", 0.562], ["other-06", 1.777], ["info-01", 1.0], ["iqro-06", 0.562]];
+    var ROWS = [-2, -1, 0, 1, 2], SPEED = 16; // px в секунду по дуге
+    var rows = ROWS.map(function (y, k) {
+      var ring = document.createElement('div'); ring.className = 'ring'; host.appendChild(ring);
+      var shift = (k * 7) % WORKS.length, list = WORKS.slice(shift).concat(WORKS.slice(0, shift));
+      return { y: y, dir: k % 2 ? -1 : 1, ring: ring, cards: list.map(function (w) {
+        var im = document.createElement('img');
+        im.src = 'images/wall/' + w[0] + '.webp'; im.alt = ''; im.decoding = 'async';
+        ring.appendChild(im);
+        return { el: im, ratio: w[1], s: 0, w: 0 };
+      }), length: 0 };
+    });
+    var R = 0, ch = 0;
+    function layout() {
+      if (hero) wall.style.height = Math.round(hero.getBoundingClientRect().bottom + scrollY) + 'px';
+      ch = rows[0].cards[0].el.offsetHeight || 200;
+      R = Math.max(wall.offsetWidth * .9, ch * 4);
+      var gap = ch * .06;
+      rows.forEach(function (row) {
+        var s = 0;
+        row.cards.forEach(function (c) {
+          c.w = ch * c.ratio; c.s = s + c.w / 2; s += c.w + gap;
+          c.el.style.width = c.w.toFixed(1) + 'px';
+          c.el.style.marginLeft = (-c.w / 2).toFixed(1) + 'px';
+        });
+        row.length = s;
+        row.ring.style.transform = 'translateZ(' + (R * .82).toFixed(1) + 'px) translateY(' + (row.y * ch * 1.2).toFixed(1) + 'px) rotateX(' + (-row.y * 6) + 'deg)';
+      });
     }
+    var phase = 0, last = 0, LIMIT = 1.2;
     function frame(t) {
-      var dt = last ? Math.min((t - last) / 1000, .1) : 0;
-      last = t;
-      v += (target - v) * (1 - Math.exp(-dt / INERTIA));
-      if (loop) {
-        x -= v * loop / LOOP_SECONDS * dt;
-        if (x <= -loop) x += loop;
-        track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      var dt = last ? Math.min((t - last) / 1000, .1) : 0; last = t;
+      var r = wall.getBoundingClientRect();
+      if (r.bottom > 0 && R) {
+        if (!still) phase += SPEED * dt;
+        rows.forEach(function (row) {
+          row.cards.forEach(function (c) {
+            var s = (c.s + phase * row.dir) % row.length;
+            if (s < 0) s += row.length;
+            if (s > row.length / 2) s -= row.length;
+            var a = s / R;
+            if (Math.abs(a) > LIMIT) { if (c.on !== false) { c.el.style.visibility = 'hidden'; c.on = false; } return; }
+            if (c.on === false) { c.el.style.visibility = ''; c.on = true; }
+            c.el.style.transform = 'rotateY(' + a.toFixed(4) + 'rad) translateZ(' + (-R).toFixed(1) + 'px)';
+          });
+        });
       }
       requestAnimationFrame(frame);
     }
-    track.classList.add('js');
-    measure();
-    v = 1;
-    addEventListener('resize', measure);
-    addEventListener('load', measure);
-    strip.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') target = 0; });
-    strip.addEventListener('pointerleave', function () { target = 1; });
+    layout();
+    addEventListener('resize', layout);
+    addEventListener('load', layout);
     requestAnimationFrame(frame);
   })();
 
@@ -745,6 +760,7 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
     });
   })();
 </script>
+
 
 </body>
 </html>
