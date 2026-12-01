@@ -155,6 +155,8 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 /* Работы: при наведении приподнимаются, наклоняются к курсору и получают тонкую отстоящую обводку */
 .work{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
 .work{transform:perspective(1000px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));outline:1px solid transparent;outline-offset:4px;transition:transform .5s var(--ease),outline-color .3s ease-out}
+.work{cursor:zoom-in}
+.work:focus-visible{outline:2px solid var(--accent-text);outline-offset:4px}
 .work img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.006);transition:transform 1.2s var(--ease)}
 .work.missing::before{content:attr(data-file);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:var(--t18);color:var(--ink-70);overflow-wrap:anywhere}
 .r45{aspect-ratio:4/5}.r916{aspect-ratio:402/715}.r11{aspect-ratio:1}.r169{aspect-ratio:16/9}
@@ -163,6 +165,11 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 .bento > .work{height:100%}
 .others-head{padding-top:clamp(20px,1.67vw,32px);margin-bottom:clamp(28px,2.5vw,48px);border-top:1px solid var(--ink-12)}
 .others-head + .caption{margin-top:0;padding-top:0}
+/* После кейса: вопрос под задачу клиента и короткий путь в Telegram */
+.case-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:clamp(32px,3.33vw,64px)}
+.case-ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-left:auto}
+.case-ask p{font-size:var(--t22);color:var(--ink)}
+.case-end .more-btn{margin-top:0}
 /* «Показать ещё»: остальные работы раскрываются под первыми, кнопка исчезает */
 .more{margin-top:var(--gap)}
 .more > .caption:first-child{margin-top:clamp(24px,2.5vw,48px)}
@@ -185,6 +192,26 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 .cta-links a{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-family:var(--display);font-weight:600;font-size:clamp(16px,1.67vw,32px);letter-spacing:-.02em;overflow-wrap:anywhere}
 .cta-links a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
 .cta a:focus-visible{outline-color:#fff}
+
+/* Просмотр работ: работа крупно, листание внутри своего кейса */
+.lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(13,13,14,.96);color:var(--ink);overflow:hidden}
+.lb::backdrop{background:transparent}
+.lb[open]{display:grid;place-items:center;animation:lbIn .35s var(--ease) both}
+html:has(.lb[open]){overflow:hidden}
+.lb-stage{display:flex;flex-direction:column;align-items:center;gap:16px;padding:72px clamp(16px,7vw,128px) 24px;max-width:100%;touch-action:pan-y}
+.lb-img{display:block;max-width:min(100%,1400px);max-height:calc(100svh - 160px);width:auto;height:auto;border-radius:var(--radius);box-shadow:0 28px 64px rgba(0,0,0,.5);animation:lbImg .45s var(--ease) both}
+.lb-cap{display:flex;align-items:baseline;gap:16px;font-size:var(--t18);color:var(--ink-70)}
+.lb-count{font-variant-numeric:tabular-nums;color:var(--accent-text)}
+.lb-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--ink-25);border-radius:50%;background:rgba(13,13,14,.6);color:var(--ink);cursor:pointer;transition:background-color .2s ease-out,border-color .2s ease-out,color .2s ease-out}
+.lb-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lb-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lb-btn:active{transform:scale(.94)}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:clamp(12px,2vw,40px);top:50%;margin-top:-24px}
+.lb-next{right:clamp(12px,2vw,40px);top:50%;margin-top:-24px}
+.lb[data-single] .lb-prev,.lb[data-single] .lb-next,.lb[data-single] .lb-count{display:none}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+@keyframes lbImg{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
 
 /* Подвал */
 .footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:clamp(16px,1.56vw,30px) clamp(24px,2.5vw,48px);font-size:var(--t18);color:var(--ink-50)}
@@ -230,6 +257,12 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
   .cards,.steps,.stats,.bento,.g3,.g2{grid-template-columns:1fr}
   .card{min-height:0}
   .cta-links{grid-template-columns:1fr}
+  .case-ask,.case-ask .btn,.case-end .more-btn{width:100%}
+  .case-ask{margin-left:0}
+  .lb-stage{padding:64px 12px 88px}
+  .lb-img{max-height:calc(100svh - 200px)}
+  .lb-prev,.lb-next{top:auto;bottom:20px;margin-top:0}
+  .lb-prev{left:16px}.lb-next{right:16px}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bento > .work{height:auto;aspect-ratio:4/5}
   .r-tall{aspect-ratio:544/1224}
@@ -336,7 +369,7 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
     </div>
   </div>
 
-  <article class="case">
+  <article class="case" data-series>
     <div class="case-top">
       <p class="case-kind">01 / Образование</p>
       <ul class="tags"><li>SMM</li><li>Креативы</li></ul>
@@ -365,9 +398,10 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
       <figure class="work r916"><img loading="lazy" decoding="async" src="images/sigma-09.webp" alt="Sigma.Matem, рекламный креатив"></figure>
     </div>
     <figure class="work r-wide"><img loading="lazy" decoding="async" src="images/sigma-10.webp" alt="Sigma.Matem, широкий баннер"></figure>
+    <div class="case-end"><div class="case-ask"><p>Нужны карусели для вашего Instagram?</p><a class="btn btn-line" href="https://t.me/nurdqulet" target="_blank" rel="noopener">Написать в Telegram <span class="arr">↗</span></a></div></div>
   </article>
 
-  <article class="case">
+  <article class="case" data-series>
     <div class="case-top">
       <p class="case-kind">02 / Туризм</p>
       <ul class="tags"><li>Таргет</li><li>Баннеры</li><li>SMM</li></ul>
@@ -391,9 +425,10 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
       <figure class="work r916"><img loading="lazy" decoding="async" src="images/iqro-06.webp" alt="IQRO Travel, сторис"></figure>
       <figure class="work r916"><img loading="lazy" decoding="async" src="images/iqro-07.webp" alt="IQRO Travel, сторис"></figure>
     </div>
+    <div class="case-end"><div class="case-ask"><p>Нужны креативы для таргетированной рекламы?</p><a class="btn btn-line" href="https://t.me/nurdqulet" target="_blank" rel="noopener">Написать в Telegram <span class="arr">↗</span></a></div></div>
   </article>
 
-  <div class="others" id="infographics">
+  <div class="others" id="infographics" data-series>
     <div class="head others-head">
       <h2 class="display title">Инфографика для маркетплейсов</h2>
       <p class="head-text">Карточки бытовой техники для Kaspi, Wildberries и Ozon. На каждый товар — три карточки: обложка с характеристиками, польза для покупателя и детали.</p>
@@ -436,10 +471,13 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
         <figure class="work r11"><img loading="lazy" decoding="async" src="images/info-15.webp" alt="Карточка товара: моющий пылесос"></figure>
       </div>
     </div>
-    <button type="button" class="btn btn-line more-btn" aria-expanded="false" aria-controls="info-more">Ещё 3 товара <span class="arr arr-down" aria-hidden="true">↓</span></button>
+    <div class="case-end">
+      <button type="button" class="btn btn-line more-btn" aria-expanded="false" aria-controls="info-more">Ещё 3 товара <span class="arr arr-down" aria-hidden="true">↓</span></button>
+      <div class="case-ask"><p>Нужны карточки для ваших товаров?</p><a class="btn btn-line" href="https://t.me/nurdqulet" target="_blank" rel="noopener">Написать в Telegram <span class="arr">↗</span></a></div>
+    </div>
   </div>
 
-  <div class="others">
+  <div class="others" data-series>
     <div class="head others-head">
       <h2 class="display title">Другие работы</h2>
       <p class="head-text">Обложки, баннеры и рекламные макеты для разных брендов.</p>
@@ -502,6 +540,13 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
   </div>
 </section>
 </main>
+
+<dialog class="lb" aria-label="Просмотр работы">
+  <figure class="lb-stage"><figcaption class="lb-cap"><span class="lb-count"></span><span class="lb-alt"></span></figcaption></figure>
+  <button type="button" class="lb-btn lb-prev" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-btn lb-next" aria-label="Следующая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="lb-btn lb-close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
 
 <footer class="wrap footer">
   <p>© 2026 Nurdaulet</p>
@@ -581,10 +626,57 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
       box.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       var first = box.querySelector('.work');
-      if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+      if (first) first.focus({ preventScroll: true });
       btn.remove();
     });
   });
+
+  // Просмотр работ: клик или Enter по работе открывает её крупно, стрелки и свайп листают работы этого кейса.
+  (function () {
+    var lb = document.querySelector('.lb');
+    if (!lb || !lb.showModal) return;
+    var img = new Image(), count = lb.querySelector('.lb-count'), cap = lb.querySelector('.lb-alt');
+    var list = [], i = 0, opener = null;
+    img.className = 'lb-img'; img.alt = ''; lb.querySelector('.lb-stage').prepend(img);
+    function show(k) {
+      i = (k + list.length) % list.length;
+      var src = list[i];
+      img.src = src.currentSrc || src.src; img.alt = src.alt;
+      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+      count.textContent = (i + 1) + ' / ' + list.length;
+      cap.textContent = src.alt;
+      [i - 1, i + 1].forEach(function (n) { new Image().src = list[(n + list.length) % list.length].src; });
+    }
+    function open(work) {
+      var group = work.closest('[data-series]') || work.parentNode;
+      list = Array.prototype.slice.call(group.querySelectorAll('.work img'));
+      opener = work;
+      if (list.length < 2) lb.setAttribute('data-single', ''); else lb.removeAttribute('data-single');
+      show(list.indexOf(work.querySelector('img')));
+      lb.showModal();
+    }
+    document.querySelectorAll('.work').forEach(function (w) {
+      w.tabIndex = 0; w.setAttribute('role', 'button'); w.setAttribute('aria-haspopup', 'dialog');
+      w.addEventListener('click', function () { open(w); });
+      w.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(w); } });
+    });
+    lb.querySelector('.lb-prev').addEventListener('click', function () { show(i - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { show(i + 1); });
+    lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+    lb.addEventListener('close', function () { if (opener) opener.focus({ preventScroll: true }); });
+    var x0 = null;
+    lb.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    lb.addEventListener('pointerup', function (e) {
+      if (x0 === null || list.length < 2) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    });
+  })();
 
   // Работы наклоняются к курсору. Только для мыши и без «уменьшенного движения».
   (function () {
@@ -682,6 +774,13 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
       'Напишите': 'Жазыңыз',
       '— отвечу в течение дня, назову цену и сроки.': '— бір күн ішінде жауап беріп, бағасы мен мерзімін айтамын.',
       'Написать в Telegram': 'Telegram-ға жазу',
+      'Нужны карусели для вашего Instagram?': 'Instagram-ға карусель керек пе?',
+      'Нужны креативы для таргетированной рекламы?': 'Таргеттелген жарнамаға креатив керек пе?',
+      'Нужны карточки для ваших товаров?': 'Тауарларыңызға карточка керек пе?',
+      'Просмотр работы': 'Жұмысты қарау',
+      'Закрыть': 'Жабу',
+      'Предыдущая работа': 'Алдыңғы жұмыс',
+      'Следующая работа': 'Келесі жұмыс',
       'Алматы, Казахстан': 'Алматы, Қазақстан',
       'Наверх': 'Жоғарыға',
 
