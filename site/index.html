@@ -181,14 +181,14 @@ h1:lang(kk){max-width:17em;font-size:clamp(30px,min(5vw,11vh),100px)}
 /* Контакты: сплошной фиолетовый — единственное большое цветовое пятно на странице */
 .contact{padding-bottom:clamp(24px,2.5vw,48px)}
 .cta{background:var(--accent);color:#fff;border-radius:clamp(16px,1.25vw,24px);padding:clamp(28px,5vw,96px) clamp(20px,5vw,96px) clamp(28px,4.17vw,80px)}
-.cta .eyebrow{color:rgba(255,255,255,.8)}
+.cta .eyebrow{color:rgba(255,255,255,.88)}
 .cta h2{margin-top:clamp(28px,2.92vw,56px);font-size:clamp(36px,6.25vw,120px);line-height:1.02;letter-spacing:-.04em}
 .cta h2:lang(kk){font-size:clamp(30px,6.25vw,120px)}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(28px,2.92vw,56px)}
 .cta-row p{flex:0 1 435px;font-size:var(--t24);line-height:1.5}
 .cta-row b{font-weight:600}
 .cta-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:clamp(28px,2.92vw,56px);padding-top:clamp(28px,2.92vw,56px);border-top:1px solid rgba(255,255,255,.25)}
-.cta-links span{display:block;font-size:var(--t18);color:rgba(255,255,255,.8)}
+.cta-links span{display:block;font-size:var(--t18);color:rgba(255,255,255,.88)}
 .cta-links a{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-family:var(--display);font-weight:600;font-size:clamp(16px,1.67vw,32px);letter-spacing:-.02em;overflow-wrap:anywhere}
 .cta-links a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
 .cta a:focus-visible{outline-color:#fff}
@@ -294,7 +294,7 @@ html:has(.lb[open]){overflow:hidden}
   document.addEventListener('error', function (e) {
     var img = e.target;
     if (img.tagName !== 'IMG' || !img.parentNode.classList.contains('work')) return;
-    img.parentNode.dataset.file = img.getAttribute('src');
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) img.parentNode.dataset.file = img.getAttribute('src');
     img.parentNode.classList.add('missing');
     img.remove();
   }, true);
@@ -304,13 +304,6 @@ html:has(.lb[open]){overflow:hidden}
 
 <div class="wall" aria-hidden="true"><div class="rings"></div></div>
 
-<div class="bg" aria-hidden="true">
-  <div class="bg-blob b1"></div>
-  <div class="bg-blob b2"></div>
-  <div class="bg-blob b3"></div>
-  <div class="bg-grid"></div>
-</div>
-<div class="progress" aria-hidden="true"></div>
 
 <header class="wrap nav">
   <a class="logo" href="#top"><svg class="mark" viewBox="200 340 624 344" aria-hidden="true" focusable="false"><path class="m-leg" d="M209.66 672L297.06 431.88A112 112 0 0 1 312.6 403.11L408.75 499.26L345.87 672Z"/><path class="m-leg" d="M678.13 352L814.34 352L726.94 592.12A112 112 0 0 1 711.4 620.89L615.25 524.74Z"/><path class="m-diag" d="M312.6 403.11A112 112 0 0 1 481.5 390.99L711.4 620.89A112 112 0 0 1 542.5 633.01Z"/></svg><span>Nurdaulet</span></a>
@@ -346,7 +339,7 @@ html:has(.lb[open]){overflow:hidden}
 <section class="wrap about" id="about">
   <div class="about-row">
     <p class="eyebrow">Обо мне</p>
-    <p class="display about-text"><span class="aw">Помогаю </span><span class="aw">бизнесу </span><span class="aw">выглядеть </span><span class="aw">убедительно </span><span class="aw">в </span><span class="aw">соцсетях </span><span class="aw">— </span><span class="aw">чтобы </span><span class="aw">клиент </span><span class="aw">понял </span><span class="aw">предложение </span><br class="about-br"><span class="aw lime">с </span><span class="aw lime">первого </span><span class="aw lime">взгляда </span><span class="aw">и </span><span class="aw">захотел </span><span class="aw">написать.</span></p>
+    <p class="display about-text">Помогаю бизнесу выглядеть убедительно в соцсетях — чтобы клиент понял предложение <br class="about-br"><span class="lime">с первого взгляда</span> и захотел написать.</p>
   </div>
   <div class="stats">
     <div class="stat"><p class="display stat-num">1&nbsp;000+</p><p class="stat-label">макетов: карусели, баннеры, карточки товаров и лендинги</p></div>
@@ -815,14 +808,7 @@ html:has(.lb[open]){overflow:hidden}
       'Наверх': 'Жоғарыға',
 
       // Подписи к картинкам
-      'Примеры работ': 'Жұмыс үлгілері',
-      'Сторис с туром на умру': 'Умра турымен сторис',
-      'Рекламный креатив курса ҰБТ по математике': 'Математикадан ҰБТ курсының жарнамалық креативі',
-      'Креатив розыгрыша iPhone 17 и Dyson': 'iPhone 17 және Dyson ұтыс ойынының креативі',
       'Вертикальный рекламный макет': 'Тік жарнамалық макет',
-      'Инфографика для умных часов': 'Смарт-сағатқа арналған инфографика',
-      'Пост о стажировке врачей в VCU': 'VCU-дағы дәрігерлер тағылымдамасы туралы пост',
-      'Широкий рекламный макет': 'Кең жарнамалық макет',
       'Sigma.Matem, рекламный креатив': 'Sigma.Matem, жарнамалық креатив',
       'Sigma.Matem, широкий баннер': 'Sigma.Matem, кең баннер',
       'IQRO Travel, рекламный креатив': 'IQRO Travel, жарнамалық креатив',
@@ -846,7 +832,7 @@ html:has(.lb[open]){overflow:hidden}
     // Заголовки разбиты на слова для анимации, порядок слов в казахском другой — заменяем целиком.
     var KK_HTML = {
       'h1': '<span class="h1-line"><span class="w" style="--i:0"><span>Әлеуметтік</span></span> <span class="w" style="--i:1"><span>желілер,</span></span> <span class="w" style="--i:2"><span>жарнама</span></span></span> <span class="h1-line"><span class="w" style="--i:3"><span>және</span></span> <span class="w" style="--i:4"><span>маркетплейстер</span></span> <span class="w" style="--i:5"><span>үшін</span></span> <span class="w" style="--i:6"><span>дизайн<span class="lime">.</span></span></span></span>',
-      '.about-text': '<span class="aw">Бизнесіңізге </span><span class="aw">әлеуметтік </span><span class="aw">желілерде </span><span class="aw">сенімді </span><span class="aw">көрінуге </span><span class="aw">көмектесемін. </span><span class="aw">Клиенттер </span><span class="aw">ұсынысыңызды </span><span class="aw lime">бірден </span><span class="aw">түсініп, </span><span class="aw">сізге </span><span class="aw">хабарласқысы </span><span class="aw">келетіндей </span><span class="aw">дизайн </span><span class="aw">жасаймын.</span>'
+      '.about-text': 'Бизнесіңізге әлеуметтік желілерде сенімді көрінуге көмектесемін. Клиенттер ұсынысыңызды <span class="lime">бірден</span> түсініп, сізге хабарласқысы келетіндей дизайн жасаймын.'
     };
 
     // Запоминаем всё, что переводится, чтобы вернуть русский без перезагрузки.

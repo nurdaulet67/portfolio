@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-01T20:34:29.901Z",
+        "reason": "Claude: L342 is .about-text display copy at 26-50px; 1.2 leading is intended for display type and live-page scans at 1440 and 390 pass"
+      }
+    ]
+  }
+}
