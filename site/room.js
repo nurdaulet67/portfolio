@@ -96,7 +96,7 @@ function spring(x, v, to, w, dt) { const d = x - to, e = Math.exp(-w * dt), c = 
 function frameOf(tag, [n, a, b, k = 0], long) {
   const el = document.createElement(tag); el.className = 'it' + (long ? ' long' : ''); el.draggable = false;
   el.innerHTML = `<span class="pic"><img width="${a}" height="${b}" alt="" draggable="false" decoding="async"></span><i></i>`;
-  const pic = el.firstChild; pic.style.backgroundImage = `url(t/${n}.webp)`;
+  const pic = el.firstChild; if (tag === 'a') pic.style.backgroundImage = `url(t/${n}.webp)`;   // слайдам серии превью ставит load(): дальние не занимают очередь
   return { el, pic, img: pic.firstChild, n, k };
 }
 /* обложку в ряду берём ровно под экран: m 720 px, l 1080 px, i полная; слайд серии в итоге всегда полный */
@@ -110,19 +110,23 @@ function load(o) {
   /* колода: у работы в центре сверху выглядывают следующие слайды серии */
   if (o.work && !o.deck && o.work.k !== 'long' && o.work.id !== 'more') { o.deck = true; o.work.s.slice(1, 3).forEach(([m]) => { const s = document.createElement('s'); s.setAttribute('aria-hidden', 'true'); s.style.backgroundImage = `linear-gradient(var(--veil),var(--veil)),url(t/${m}.webp)`; o.el.prepend(s); }); }
   /* слайд серии: сначала лёгкая картинка, она уже читается, потом sharpen() меняет её на чёткую */
+  if (!o.pic.style.backgroundImage) o.pic.style.backgroundImage = `url(t/${o.n}.webp)`;
   const slide = !o.work && !o.door, dir = slide && !o.size && !o.fail && o.k & 1 ? 'm' : folder(o), src = `${dir}/${o.n}.webp`, again = !!o.size, m = again ? new Image() : o.img;
   if (opened) m.fetchPriority = !slide ? 'low' : view && Math.abs(view.it.indexOf(o) - view.i) < 2 ? 'high' : 'auto';
   m.onload = () => { m.onload = null; (m.decode ? m.decode() : Promise.resolve()).catch(() => {}).then(() => { if (again) o.img.src = src; o.size = SIZE[dir]; o.el.classList.add('on'); if (o.obj) o.obj.src = src; if (slide) sharpen(); }); };
   m.onerror = () => { if (again) return; o.fail = (o.fail || 0) + 1; o.got = o.fail > 2; }; m.src = src;
 }
-/* лёгкие слайды рядом уже на экране: по одному меняем их на чёткие, от ближнего к дальнему, потом тихо догружаем остальные слайды серии */
+/* порядок в серии: лёгкие слайды рядом, потом полные у тех, что на экране, потом лёгкие на несколько шагов вперёд, потом полные у остальных рядом */
 let sharp = 0;
 function sharpen() {
-  if (!view || sharp || view.it.some(o => o.n && o.got && !o.size && !(o.fail > 2))) return; const V = view, far = o => Math.abs(V.it.indexOf(o) - V.i);
-  const o = V.it.filter(o => o.size && !o.door && SIZE[folder(o)] > o.size && Math.abs(V.gap(o.c, V.to)) < W * 1.25 + o.w / 2).sort((a, b) => far(a) - far(b))[0];
-  if (!o) { const next = !(navigator.connection && navigator.connection.saveData) && V.it.find((x, k) => k > V.i && x.n && !x.door && !x.got); if (next) load(next); return; }
-  const dir = folder(o), src = `${dir}/${o.n}.webp`, m = new Image(); sharp = 1; m.src = src;
-  m.decode().then(() => { o.img.src = src; if (o.obj) o.obj.src = src; }, () => {}).then(() => { o.size = SIZE[dir]; sharp = 0; sharpen(); });
+  if (!view || sharp > 1 || view.it.some(o => o.n && o.got && !o.size && !(o.fail > 2))) return; const V = view, far = o => Math.abs(V.it.indexOf(o) - V.i);
+  const o = V.it.filter(o => o.size && !o.up && !o.door && SIZE[folder(o)] > o.size && Math.abs(V.gap(o.c, V.to)) < W * 1.25 + o.w / 2).sort((a, b) => far(a) - far(b))[0];
+  const next = V.it.find((x, k) => k > V.i && x.n && !x.door && !x.got);
+  if (next && !(navigator.connection && navigator.connection.saveData) && (!o || far(o) > 2 && far(next) < 7)) { load(next); return; }
+  if (!o) return;
+  const dir = folder(o), src = `${dir}/${o.n}.webp`, m = new Image(); sharp++; o.up = true; m.src = src;
+  m.decode().then(() => { o.img.src = src; if (o.obj) o.obj.src = src; }, () => {}).then(() => { o.size = SIZE[dir]; o.up = false; sharp--; sharpen(); });
+  if (sharp < 2) sharpen();
 }
 function makeRow(list) {
   const R = new Row(true);
