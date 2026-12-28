@@ -93,15 +93,15 @@ class Row {
 function spring(x, v, to, w, dt) { const d = x - to, e = Math.exp(-w * dt), c = v + w * d; return [to + (d + c * dt) * e, (v - w * c * dt) * e]; }
 
 /* ---------- работы ---------- */
-function frameOf(tag, [n, a, b], long) {
+function frameOf(tag, [n, a, b, k = 0], long) {
   const el = document.createElement(tag); el.className = 'it' + (long ? ' long' : ''); el.draggable = false;
   el.innerHTML = `<span class="pic"><img width="${a}" height="${b}" alt="" draggable="false" decoding="async"></span><i></i>`;
   const pic = el.firstChild; pic.style.backgroundImage = `url(t/${n}.webp)`;
-  return { el, pic, img: pic.firstChild, n };
+  return { el, pic, img: pic.firstChild, n, k };
 }
-/* в ряду берём обложку ровно под экран: m 720 px, l 1080 px, i полная; внутри серии всегда полная */
+/* обложку в ряду берём ровно под экран: m 720 px, l 1080 px, i полная; слайд серии в итоге всегда полный */
 function folder(o) {
-  const w = o.work || o.door, k = w && !o.fail ? w.m : 0, need = (o.full || o.w) * devicePixelRatio;
+  if (o.zoom) return 'i'; const w = o.work || o.door, k = o.fail || !w ? 0 : w.m, need = (o.full || o.w) * devicePixelRatio;
   return k & 1 && need < (narrow.matches ? 880 : 740) ? 'm' : k & 2 && need < 1120 ? 'l' : 'i';
 }
 const SIZE = { m: 1, l: 2, i: 3 };
@@ -109,10 +109,20 @@ function load(o) {
   if (o.got || !o.n) return; o.got = true;
   /* колода: у работы в центре сверху выглядывают следующие слайды серии */
   if (o.work && !o.deck && o.work.k !== 'long' && o.work.id !== 'more') { o.deck = true; o.work.s.slice(1, 3).forEach(([m]) => { const s = document.createElement('s'); s.setAttribute('aria-hidden', 'true'); s.style.backgroundImage = `linear-gradient(var(--veil),var(--veil)),url(t/${m}.webp)`; o.el.prepend(s); }); }
-  const dir = folder(o), src = `${dir}/${o.n}.webp`, again = !!o.size, m = again ? new Image() : o.img;
-  if (opened && (o.work || o.door || view && view.it.indexOf(o) > 1)) m.fetchPriority = 'low';
-  m.onload = () => { m.onload = null; (m.decode ? m.decode() : Promise.resolve()).catch(() => {}).then(() => { if (again) o.img.src = src; o.size = SIZE[dir]; o.el.classList.add('on'); if (o.obj) o.obj.src = src; }); };
+  /* слайд серии: сначала лёгкая картинка, она уже читается, потом sharpen() меняет её на чёткую */
+  const slide = !o.work && !o.door, dir = slide && !o.size && !o.fail && o.k & 1 ? 'm' : folder(o), src = `${dir}/${o.n}.webp`, again = !!o.size, m = again ? new Image() : o.img;
+  if (opened) m.fetchPriority = !slide ? 'low' : view && Math.abs(view.it.indexOf(o) - view.i) < 2 ? 'high' : 'auto';
+  m.onload = () => { m.onload = null; (m.decode ? m.decode() : Promise.resolve()).catch(() => {}).then(() => { if (again) o.img.src = src; o.size = SIZE[dir]; o.el.classList.add('on'); if (o.obj) o.obj.src = src; if (slide) sharpen(); }); };
   m.onerror = () => { if (again) return; o.fail = (o.fail || 0) + 1; o.got = o.fail > 2; }; m.src = src;
+}
+/* лёгкие слайды рядом уже на экране: по одному меняем их на чёткие, от ближнего к дальнему, потом тихо догружаем остальные слайды серии */
+let sharp = 0;
+function sharpen() {
+  if (!view || sharp || view.it.some(o => o.n && o.got && !o.size && !(o.fail > 2))) return; const V = view, far = o => Math.abs(V.it.indexOf(o) - V.i);
+  const o = V.it.filter(o => o.size && !o.door && SIZE[folder(o)] > o.size && Math.abs(V.gap(o.c, V.to)) < W * 1.25 + o.w / 2).sort((a, b) => far(a) - far(b))[0];
+  if (!o) { const next = !(navigator.connection && navigator.connection.saveData) && V.it.find((x, k) => k > V.i && x.n && !x.door && !x.got); if (next) load(next); return; }
+  const dir = folder(o), src = `${dir}/${o.n}.webp`, m = new Image(); sharp = 1; m.src = src;
+  m.decode().then(() => { o.img.src = src; if (o.obj) o.obj.src = src; }, () => {}).then(() => { o.size = SIZE[dir]; sharp = 0; sharpen(); });
 }
 function makeRow(list) {
   const R = new Row(true);
@@ -224,13 +234,12 @@ async function openWork(i, from) {
   if (again) { view = ghost; ghost = shut = null; view.el.inert = false; view.el.style.zIndex = ''; view.it[0].hide = false; view.dealTo = 1; view.go(0); view.el.querySelectorAll('.cta').forEach(fillCta); }   // передумал закрывать: колода идёт обратно
   else if (w.k === 'long' || feed) { if (from) base.jump(i); openPage(o, w, feed, from); }
   else {
-    const R = new Row(false), first = frameOf('div', w.s[0]), full = `i/${w.s[0][0]}.webp`;
+    const R = new Row(false), first = frameOf('div', w.s[0]); first.k = w.m;
     if (o.obj) first.pic.append(first.obj = o.obj.cloneNode()); first.pic.append(first.glare = document.createElement('u'));
     /* обложка уже загружена: ждём кадр, чтобы не мигнуло. Пришли по прямой ссылке: раскрываем сразу, картинка проявится */
     if (o.el.classList.contains('on') || from) {
       first.got = true; first.img.decoding = 'sync'; first.img.src = o.el.classList.contains('on') ? o.img.src : `${folder(o)}/${o.n}.webp`; if (first.obj) first.obj.src = first.img.src; if (!from) try { await first.img.decode(); } catch {}
-      if (no !== openNo) return R.el.remove(); first.el.classList.add('on');
-      if (!first.img.src.endsWith(full)) { const big = new Image(); big.src = full; big.decode().then(() => { first.img.src = full; if (first.obj) first.obj.src = full; }, () => {}); }
+      if (no !== openNo) return R.el.remove(); first.el.classList.add('on'); first.size = o.size || SIZE[folder(o)];
     }
     w.s.forEach((x, k) => { const s = R.add(Object.assign(k ? frameOf('div', x) : first, { r: x[1] / x[2] })); s.el.addEventListener('click', () => { if (moved > 6 || room.classList.contains('zoomed') || performance.now() - openAt < 450) return; if (R.stop(k) === R.i) R.step(1); else R.go(k); }); });
     const c = document.createElement('div'); c.className = 'it cta'; fillCta(c); c.addEventListener('click', e => { if (moved > 6) e.preventDefault(); else R.go(w.s.length); }); R.add({ el: c, cta: true, r: 1 }); const door = makeDoor(); if (door) R.add(door); R.el.tabIndex = -1; R.el.setAttribute('role', 'group'); R.el.setAttribute('aria-label', nameOf(w));
@@ -248,9 +257,11 @@ function passOn() {
 }
 function openPage(o, w, feed, from) {
   page = document.createElement('div'); page.className = 'page'; page.tabIndex = 0; page.setAttribute('role', 'region'); page.setAttribute('aria-label', nameOf(w));
-  page.innerHTML = `<div class="sheet">${feed ? '<p class="ptitle"><b class="vt"></b> <span class="vn"></span></p>' : ''}<div class="paper${feed ? ' feed' : ''}"${feed ? '' : ` style="background-image:url(i/${w.s[0][0]}.webp),url(t/${w.s[0][0]}.webp)"`}>${(feed ? w.s : w.p).map(([n, a, b], i) => `<img src="i/${n}.webp" width="${a}" height="${b}" alt="" ${i ? 'loading="lazy"' : ''}${feed ? ` style="background-image:url(t/${n}.webp)"` : ''} draggable="false">`).join('')}</div><div class="cta"></div></div>`; const door = makeDoor(); if (door) { door.el.style.cssText = ''; page.firstChild.append(door.el); door.img.src = `${folder(nextOf())}/${door.n}.webp`; door.img.loading = 'lazy'; door.el.classList.add('on'); }
+  page.innerHTML = `<div class="sheet">${feed ? '<p class="ptitle"><b class="vt"></b> <span class="vn"></span></p>' : ''}<div class="paper${feed ? ' feed' : ''}"${feed ? '' : ` style="background-image:url(${o.el.classList.contains('on') ? o.img.getAttribute('src') : `m/${w.s[0][0]}.webp`}),url(t/${w.s[0][0]}.webp)"`}>${(feed ? w.s : w.p).map(([n, a, b, k], i) => `<img src="${feed && k & 1 ? 'm' : 'i'}/${n}.webp" width="${a}" height="${b}" alt="" ${i ? 'loading="lazy"' : ''}${feed ? ` style="background-image:url(t/${n}.webp)"` : ''} draggable="false">`).join('')}</div><div class="cta"></div></div>`; const door = makeDoor(); if (door) { door.el.style.cssText = ''; page.firstChild.append(door.el); door.img.src = `${folder(nextOf())}/${door.n}.webp`; door.img.loading = 'lazy'; door.el.classList.add('on'); }
   /* следующая картинка грузится, как только пришла предыдущая: при прокрутке нет пустых мест */
   const all = [...page.querySelectorAll('.paper img')]; all.forEach((m, i) => { if (all[i + 1]) m.addEventListener('load', () => { all[i + 1].loading = 'eager'; }, { once: true }); });
+  /* лента на телефоне: картинка у экрана меняется на чёткую, когда лёгкая уже пришла */
+  if (feed) { const io = new IntersectionObserver(L => L.forEach(({ isIntersecting, target: m }) => { if (!isIntersecting) return; io.unobserve(m); const up = () => { const s = m.getAttribute('src'); if (s[0] !== 'm') return; const b = new Image(); b.src = 'i' + s.slice(1); b.decode().then(() => { m.src = b.src; }, () => {}); }; if (m.complete && m.naturalWidth) up(); else m.addEventListener('load', up, { once: true }); }), { root: page, rootMargin: '30% 0px' }); all.forEach(m => io.observe(m)); }
   fillCta(page.querySelector('.cta')); page.style.top = stage.getBoundingClientRect().top + 'px'; rowsBox.append(page); caption(); if (from && !calm.matches) page.animate([{ opacity: 0, transform: 'translateX(90px)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: OUT }); const P = page; P.addEventListener('scroll', () => { P.classList.toggle('cut', P.scrollTop > 3); P.k = P.scrollTop / P.scrollHeight; }, { passive: true });
   /* бумага вырастает из рамки, которая стояла в ряду */
   if (from) return;
@@ -329,7 +340,7 @@ function layoutView() {
   view.size(top, Math.max(120, H - top - foot), n ? W * .9 : W * .84, n ? 12 : Math.round(clamp(W * .015, 14, 28)), parseFloat(getComputedStyle(E('vcap')).left));
   view.s0 = base.it[base.pivot].h / view.it[0].h; view.m0 = base.mid;                   // колода выходит из обложки, которая стоит в ряду
 }
-if (window.visualViewport) visualViewport.addEventListener('resize', () => room.classList.toggle('zoomed', visualViewport.scale > 1.02));   // увеличили пальцами: двигать картинку отдаём браузеру
+if (window.visualViewport) visualViewport.addEventListener('resize', () => { const z = visualViewport.scale > 1.02; room.classList.toggle('zoomed', z); if (z && view && view.it[view.i] && view.it[view.i].n) { view.it[view.i].zoom = true; sharpen(); } });   // увеличили пальцами: двигать картинку отдаём браузеру
 
 /* ---------- кадр ---------- */
 function draw(R, moving) {
@@ -384,11 +395,11 @@ function frame(now) {
   draw(base, moving); if (ghost) draw(ghost, moving); if (view) draw(view, moving);
   room.classList.toggle('rest', !moving);
   raf = moving || drift || alive || (down && down.on) ? requestAnimationFrame(frame) : 0;
-  if (!moving) ahead();
+  if (!moving) { ahead(); if (opened) sharpen(); }
 }
 /* в покое заранее подгружаем следующие слайды серии, чтобы раскрылась сразу чёткой */
 let aheadFor = '', aheadT = 0;
-function ahead() { const w = base.it[base.i].work; if (aheadFor === w.id || opened) return; aheadFor = w.id; clearTimeout(aheadT); aheadT = setTimeout(() => { const lite = narrow.matches || navigator.connection && navigator.connection.saveData; (w.k === 'long' ? w.p.slice(0, 1) : w.s.slice(0, lite ? 1 : 3)).forEach(([n]) => { const m = new Image(); m.fetchPriority = 'low'; m.src = `i/${n}.webp`; }); }, 900); }
+function ahead() { const w = base.it[base.i].work; if (aheadFor === w.id || opened) return; aheadFor = w.id; clearTimeout(aheadT); aheadT = setTimeout(() => { const lite = narrow.matches || navigator.connection && navigator.connection.saveData; (w.k === 'long' ? w.p.slice(0, 1) : w.s.slice(1, lite ? 2 : 5)).forEach(([n, a, b, k]) => { const m = new Image(); m.fetchPriority = 'low'; m.src = `${k & 1 ? 'm' : 'i'}/${n}.webp`; }); }, 450); }
 
 /* ---------- управление ---------- */
 const cur = () => !opened ? base : view;       // null: открыта страница или серия ещё загружается
