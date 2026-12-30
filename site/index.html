@@ -4,70 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Нурдаулет, графический дизайнер</title>
-<meta name="description" content="Карточки товаров и rich content для маркетплейсов, реклама, обложки и карусели для Instagram, презентации. Больше 1 000 макетов для 30+ брендов.">
+<meta name="description" content="Карточки товаров и rich content для маркетплейсов, креативы для таргета, карусели, посты, обложки Reels и YouTube, презентации и полиграфия. Больше 1 000 макетов для 30+ брендов.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Нурдаулет, графический дизайнер">
-<meta property="og:description" content="Карточки товаров, реклама, обложки и карусели для Instagram, презентации. Больше 1 000 макетов для 30+ брендов.">
+<meta property="og:description" content="Карточки товаров, креативы для таргета, карусели, посты, обложки, презентации. Больше 1 000 макетов для 30+ брендов.">
 <meta property="og:image" content="https://nurdaulet-design.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b2a1b">
+<meta name="theme-color" id="theme" content="#0c1a16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3a25'/%3E%3Crect x='10' y='7' width='12' height='18' rx='2.5' fill='%23fff'/%3E%3Cpath d='M0 9h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H0zM32 9h-5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5z' fill='%23fff' opacity='.45'/%3E%3C/svg%3E">
 <link rel="preload" href="MedeoSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="room wait" id="room">
-  <div class="tones" id="tones" aria-hidden="true"></div>
-  <div class="stage" id="stage"></div>
-  <div id="rows"></div>
-
-  <header class="bar">
-    <h1 class="who"><b id="name">Нурдаулет</b> <span id="role">графический дизайнер</span><span class="facts"><i>, </i><span id="facts">больше 1&nbsp;000 макетов для 30+&nbsp;брендов</span></span></h1>
-    <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span id="backText">Все работы</span></button>
+<div class="light" id="light" aria-hidden="true"><i></i><i></i><i id="dusk"></i></div>
+<div id="page">
+  <header class="bar" id="bar">
+    <button class="brand" id="brand" type="button">Нурдаулет</button>
+    <nav class="nav" id="nav"></nav>
     <div class="side">
-      <span class="me" id="me" aria-hidden="true"></span>
       <button class="lang" id="lang" type="button" lang="kk">Қазақша</button>
       <a class="btn ghost" data-to="wa" href="https://wa.me/77067461277" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn" data-to="tg" data-long href="https://t.me/nurdqulet" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn" data-to="tg" href="https://t.me/nurdqulet" target="_blank" rel="noopener">Telegram</a>
     </div>
   </header>
 
-  <div class="cap">
-    <h2 class="title" id="title" aria-live="polite"></h2>
-    <div class="line" id="line">
-      <button class="open" id="open" type="button"></button>
-      <div class="steps hops">
-        <button type="button" id="left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-        <button type="button" id="right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  <main>
+    <section class="hero" id="hero">
+      <div class="pin">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <h1 id="name">Нурдаулет</h1>
+        <div class="intro"><p id="role"></p><p id="facts"></p></div>
       </div>
-      <nav class="tabs" id="tabs"></nav>
+    </section>
+    <div id="sections"></div>
+  </main>
+
+  <footer class="end" id="end">
+    <div class="pin">
+      <h2 class="mega" id="want"></h2>
+      <div class="last" id="last">
+        <p id="wantText"></p>
+        <div class="acts">
+          <a class="btn big" data-to="tg" href="https://t.me/nurdqulet" target="_blank" rel="noopener"></a>
+          <a class="btn big ghost" data-to="wa" href="https://wa.me/77067461277" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
     </div>
-    <div class="dock">
+  </footer>
+</div>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+  <div class="vbar">
+    <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span id="backText"></span></button>
+    <div class="side">
+      <button class="lang" id="lang2" type="button"></button>
       <a class="btn" data-to="tg" href="https://t.me/nurdqulet" target="_blank" rel="noopener">Telegram</a>
-      <a class="btn ghost" data-to="wa" href="https://wa.me/77067461277" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
-
-  <div class="vcap" id="vcap">
-    <p><b class="vt"></b> <span class="vn"></span></p>
-    <div class="steps" id="steps">
-      <button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-      <span id="count" aria-live="polite"></span>
-      <button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  <div class="scroll" id="scroll">
+    <h2 id="vt" tabindex="-1"></h2>
+    <p class="kind" id="kind"></p>
+    <div id="slides"></div>
+    <div class="more">
+      <div class="ask">
+        <h3 id="askT"></h3>
+        <p id="askP"></p>
+        <div class="acts">
+          <a class="btn big" data-to="tg" href="https://t.me/nurdqulet" target="_blank" rel="noopener"></a>
+          <a class="btn big ghost" data-to="wa" href="https://wa.me/77067461277" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <a class="next" id="next"><span><small id="nextL"></small><b id="nextT"></b></span></a>
     </div>
   </div>
-</main>
+</div>
 
-<noscript>
-  <style>.room{display:none}</style>
-  <div class="nojs">
-    <h1>Нурдаулет, графический дизайнер</h1>
-    <p>Карточки товаров, реклама, обложки, карусели, rich content и презентации. Больше 1&nbsp;000 макетов для 30+ брендов.</p>
-    <p><a href="https://t.me/nurdqulet">Написать в Telegram</a> <a href="https://wa.me/77067461277">Написать в WhatsApp</a></p>
-    <img src="i/classic-1.webp" alt="Часы с кожаным ремешком"><img src="i/sport-2.webp" alt="Спортивные смарт-часы"><img src="i/old-sigma-1.webp" alt="Обложка Sigma.Matem"><img src="i/more.webp" alt="Другие работы">
-  </div>
-</noscript>
+<div class="big-one" id="one" role="dialog" aria-modal="true" hidden>
+  <button class="x" id="oneX" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <button class="arr l" id="oneL" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+  <button class="arr r" id="oneR" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  <p id="oneN" aria-live="polite"></p>
+</div>
+
+<noscript><p style="padding:24px">Нурдаулет, графический дизайнер. <a href="https://t.me/nurdqulet">Написать в Telegram</a></p></noscript>
 <script src="data.js"></script>
-<script src="room.js"></script>
+<script src="hero.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

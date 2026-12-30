@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(i|l|m|t|k)/(.*)",
+      "source": "/(i|m|s|p)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
