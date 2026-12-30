@@ -39,29 +39,45 @@ const lean = (a, box, deg = 7) => { a.addEventListener('pointermove', e => { if 
 const tile = (w, sizes) => { const a = link(w), box = el('span', 'pic lean'); box.style.background = w.s[0][3]; box.append(pic(w.s[0], sizes)); a.append(box, cap(w)); live(a, w, box); lean(a, box); return a; };
 
 /* ============ карточки: товары садятся в свои карточки ============ */
-/* место товара внутри карточки: левый край, верх и высота в долях карточки. Позы совпадают с картинкой */
-const SEAT = { classic: [.355, .1, .96], grinder: [.335, .12, .898], steam: [.008, .142, .833], vacuum: [.405, .042, .898], cyclone: [.13, .042, .905] };
+/* место товара на карточке: левый край, верх и высота в долях карточки, поворот. Посчитано по совпадению картинок (tools/room4/mesta.py), на глаз не менять */
+const SEAT = { classic: [0.3794, 0.0414, 1.075, 2.469], grinder: [0.3493, 0.1181, 0.8504, 0.322], steam: [0.3508, 0.1471, 0.6083, -0.842], vacuum: [0.3995, 0.0473, 0.9029, -0.686], cyclone: [0.1205, 0.0384, 0.9238, 0.133] };
 /* где товар висит у заголовка: центр x и y в долях сцены, высота в долях высоты сцены, поворот, глубина */
 const HANG = {
   wide: { classic: [.885, .17, .42, 12, 1.25], grinder: [.2, .115, .29, -9, .9], steam: [.3, .985, .32, -6, 1.1], vacuum: [.53, .47, .76, -5, .6], cyclone: [.9, .7, .42, 6, .8] },
   tall: { classic: [.79, .18, .3, 11, 1.25], grinder: [.21, .175, .2, -9, .9], steam: [.27, .875, .2, -6, 1.1], vacuum: [.64, .53, .48, -7, .5], cyclone: [.8, .8, .22, 7, .8] }
 };
+const glide = t => t * t * t * (t * (t * 6 - 15) + 10);
 function cards(sec, head) {
-  head.classList.add('stage'); const grid = el('div', 'cards'), fly = el('div', 'fly'), at = new Map(); list('card').forEach((w, i) => { const a = tile(w, [i === 0 ? 92 : i < 3 || i > 5 && i < 8 || i > 10 && i < 13 ? 45 : 30, i < 3 ? 32 : 24]); at.set(w.id, a); grid.append(a); }); sec.append(grid, fly);
-  const P = Object.keys(SEAT).filter(k => cut[k]).map((id, i) => { const m = new Image(), a = at.get(id), card = a.firstChild, fog = el('span', 'fog'), w = byId.get(id); m.alt = ''; m.decoding = 'async'; m.style.opacity = 0; fly.append(m); fog.style.background = w.s[0][3]; haze(card.querySelector('img'), .24, c => fog.append(c)); card.append(fog); const [cw, ch, edge] = cut[id]; return { id, m, r: cw / ch, edge: edge / ch * 2, q: 0, i, card, a, fog }; });
+  head.classList.add('stage'); const grid = el('div', 'cards'), at = new Map(); list('card').forEach((w, i) => { const a = tile(w, [i === 0 ? 92 : i < 3 || i > 5 && i < 8 || i > 10 && i < 13 ? 45 : 30, i < 3 ? 32 : 24]); at.set(w.id, a); grid.append(a); }); sec.append(grid);
+  /* m: вырезанный товар, b: тот же товар, вырезанный из самой карточки. В конце пути m сменяется на b, и совпадение точка в точку */
+  const P = Object.keys(SEAT).filter(k => cut[k]).map((id, i) => { const m = new Image(), a = at.get(id), card = a.firstChild, fog = el('span', 'fog'), w = byId.get(id), fly = el('div', 'fly'), b = el('span', 'seat'); m.alt = ''; m.decoding = 'async'; m.style.opacity = 0; b.style.opacity = 0; b.style.visibility = 'hidden'; fly.append(m, b); sec.append(fly); fog.style.background = w.s[0][3]; haze(card.querySelector('img'), .24, c => fog.append(c)); card.append(fog); const [cw, ch, edge] = cut[id]; return { id, m, b, fly, r: cw / ch, edge: edge / ch * 2, q: 0, i, card, a, fog, w }; });
   /* предметы нужны чуть позже спирали: пусть сначала загрузится она */
-  later.push(() => P.forEach(p => { if (!p.m.src) p.m.src = `p/${p.id}-t.webp`; }));
+  const fill = p => { if (p.way === 'hide' || p.b.firstChild) return; const im = pic(p.w.s[0], [92, 32], false); im.decoding = 'async'; p.b.append(im); p.b.style.webkitMaskImage = p.b.style.maskImage = `url(p/${p.id}-m.webp)`; };
+  later.push(() => P.forEach(p => { if (p.m.src) return; p.m.src = `p/${p.id}-t.webp?2`; fill(p); }));
   return [{ el: sec, layout() {
     const o = sec.getBoundingClientRect(), h = head.getBoundingClientRect(), H = innerWidth < innerHeight * .85 ? HANG.tall : HANG.wide; this.head = { top: h.top + scrollY, h: h.height };
-    for (const p of P) { p.card.style.scale = ''; const [x, y, k, rot, deep] = H[p.id], c = p.card.getBoundingClientRect(), s = SEAT[p.id]; Object.assign(p, { x0: h.left - o.left + h.width * x, y0: h.top - o.top + h.height * y, h0: h.height * k, rot, deep, h1: c.height * s[2] }); p.x1 = c.left - o.left + c.width * s[0] + p.h1 * p.r / 2; p.y1 = c.top - o.top + c.height * s[1] + p.h1 / 2; p.big = Math.max(p.h0, p.h1); p.m.style.height = p.big * (1 + p.edge) + 'px'; p.m.style.width = p.big * (p.r + p.edge) + 'px'; p.mid = c.top + scrollY + c.height / 2; /* весь путь на виду только у первых: остальные тают у заголовка и мягко опускаются уже над своей карточкой */ p.full = p.i < (phone() ? 1 : 3); p.still = phone() && !p.full; /* на телефоне остальные карточки сразу чёткие, товар просто тает у заголовка */ }
+    /* размеры карточек без наклона под мышкой, по рядам */
+    const box = a => { const r = a.getBoundingClientRect(), c = a.firstChild; return { a, x: r.left - o.left + c.offsetLeft - (c.offsetParent === a ? 0 : a.offsetLeft), y: r.top - o.top + c.offsetTop - (c.offsetParent === a ? 0 : a.offsetTop), w: c.offsetWidth, h: c.offsetHeight }; }, rows = []; [...grid.children].forEach(a => { const b = box(a), l = rows[rows.length - 1]; l && Math.abs(l[0].y - b.y) < 4 ? l.push(b) : rows.push([b]); });
+    /* ряд выше лежит поверх ряда ниже, товар проходит между ними */
+    rows.forEach((l, i) => l.forEach(b => b.a.style.zIndex = i < 5 ? 12 - i * 2 : ''));
+    for (const p of P) { const n = rows.findIndex(l => l.some(b => b.a === p.a)), c = rows[n].find(b => b.a === p.a), s = SEAT[p.id], [x, y, k, rot, deep] = H[p.id], page = o.top + scrollY;
+      Object.assign(p, { way: n === 0 ? 'top' : phone() ? 'hide' : 'under', c, x0: h.left - o.left + h.width * x, y0: h.top - o.top + h.height * y, h0: h.height * k, rot, deep, h1: c.h * s[2], r1: s[3] }); p.x1 = c.x + c.w * s[0] + p.h1 * p.r / 2; p.y1 = c.y + c.h * s[1] + p.h1 / 2; p.mid = page + c.y + c.h / 2; p.fly.style.zIndex = p.way === 'top' ? 14 : p.way === 'hide' ? 11 : 13 - n * 2;
+      p.big = Math.max(p.h0, p.h1); p.m.style.height = p.big * (1 + p.edge) + 'px'; p.m.style.width = p.big * (p.r + p.edge) + 'px'; p.b.style.width = p.b.style.height = c.w + 'px';
+      if (n) { /* за какую карточку первого ряда зайти и из-под какого ряда выйти */
+        const f = rows[0].reduce((m, b) => Math.abs(b.x + b.w / 2 - p.x0) < Math.abs(m.x + m.w / 2 - p.x0) ? b : m), up = rows[n - 1][0]; p.hh = Math.min(p.h1, f.h * .8, f.w * .8 / p.r); p.xa = f.x + f.w / 2; p.ya = f.y + f.h / 2; p.xb = p.x1; p.yb = up.y + up.h - p.h1 * .52; p.first = page + f.y + f.h / 2; } if (p.m.src) fill(p); }
   }, tick(y, vh, dt, now) {
     let more = false; const hd = this.head, rise = clamp((y + vh * .86 - hd.top) / (vh * .75)); if (y > vh * .2) later.splice(0).forEach(f => f());
     for (const p of P) {
-      const a = hd.top + hd.h * .5 - vh * .4, b = p.mid - vh * (phone() ? .5 : .54), to = calm.matches ? 1 : clamp((y - a) / Math.max(1, b - a)); p.q += (to - p.q) * soft(dt, 7); if (Math.abs(to - p.q) > .0006) more = true;
-      const e = p.q * p.q * p.q * (p.q * (p.q * 6 - 15) + 10), up = 1 - Math.pow(1 - clamp(rise * 1.5 - p.i * .09), 3), idle = (1 - e) * (calm.matches ? 0 : 1), t = now / 1000 + p.i * 1.7, land = p.full ? 0 : e > .5 ? 1 - ease(.8, 1, e) : 0;
-      const x = mix(p.x0, p.x1, e) + (mouse.x * 26 * p.deep + Math.cos(t * .7) * 5) * idle, yy = mix(p.y0, p.y1, e) + (1 - up) * vh * .55 * p.deep + (mouse.y * 16 * p.deep + Math.sin(t) * 10) * idle - land * p.h1 * .22, k = mix(p.h0, p.h1, e) / p.big * (1 + land * .16), r = mix(p.rot + Math.sin(t * .8) * 1.8 * idle, 0, e) + Math.sin(e * Math.PI) * 8 * (p.i % 2 ? -1 : 1) * (p.full ? 1 : 0) + land * -5;
-      const o = up * (1 - ease(.965, 1, p.q)) * (p.full ? 1 : 1 - ease(.06, .24, e) * (p.still ? 1 : 1 - ease(.8, .93, e))); p.m.style.opacity = o.toFixed(3); p.m.style.visibility = o < .01 ? 'hidden' : 'visible'; p.m.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) rotate(${r.toFixed(2)}deg) scale(${k.toFixed(4)}) translate(-50%,-50%)`;
-      const clear = p.still ? 1 : ease(.7, .97, p.q); p.fog.style.opacity = (1 - clear).toFixed(3); p.fog.style.visibility = clear > .995 ? 'hidden' : 'visible'; p.a._busy = p.q < .995; const pop = p.still ? 0 : Math.sin(ease(.9, 1, p.q) * Math.PI) * .035; p.card.style.scale = pop > .001 ? (1 + pop).toFixed(4) : '';
+      const top = p.way === 'top', a = hd.top + hd.h * .5 - vh * .4, end = top ? p.mid - vh * (phone() ? .5 : .54) : p.way === 'hide' ? p.first - vh * .62 : p.mid - vh * .5, b = Math.max(end, a + 1), to = calm.matches ? 1 : clamp((y - a) / (b - a)); p.q += (to - p.q) * soft(dt, 7); if (Math.abs(to - p.q) > .0006) more = true;
+      const up = 1 - Math.pow(1 - clamp(rise * 1.5 - p.i * .09), 3), t = now / 1000 + p.i * 1.7, at = a + p.q * (b - a); let x, yy, h, r, e, u; /* u: последний отрезок, 0…1 */
+      if (top) { u = p.q; e = glide(clamp(u / .84)); x = mix(p.x0, p.x1, e); yy = mix(p.y0, p.y1, e); h = mix(p.h0, p.h1, e); r = mix(p.rot, p.r1, e) + Math.sin(e * Math.PI) * 8 * (p.i % 2 ? -1 : 1); }
+      else { const out = b - vh * .44, hid = p.way === 'hide' ? b : Math.max(a + vh * .2, Math.min(out - vh * .1, p.first - vh * .56)); e = glide(clamp((at - a) / Math.max(1, hid - a))); const g = p.way === 'hide' ? 0 : glide(clamp((at - hid) / Math.max(1, out - hid))), v = p.way === 'hide' ? 0 : glide(clamp((u = clamp((at - out) / (b - out))) / .8)); u = u || 0;
+        x = mix(mix(p.x0, p.xa, e), p.xb, g); yy = mix(mix(mix(p.y0, p.ya, e), p.yb, g), p.y1, v); h = mix(mix(p.h0, p.hh, e), p.h1, g); r = mix(mix(p.rot, 0, e), p.r1, g); }
+      const idle = (1 - e) * (calm.matches ? 0 : 1); x += (mouse.x * 26 * p.deep + Math.cos(t * .7) * 5) * idle; yy += (1 - up) * vh * .55 * p.deep + (mouse.y * 16 * p.deep + Math.sin(t) * 10) * idle; r += Math.sin(t * .8) * 1.8 * idle;
+      /* встал на место: сначала проступает кусок самой карточки, потом тает вырезка, потом карточка наводится на резкость */
+      const k = h / p.big, hide = p.way === 'hide', at1 = hide ? 0 : ease(.72, .84, u), o = up * (hide ? e > .999 ? 0 : 1 : 1 - ease(.82, .92, u)), done = hide || u > .992; p.m.style.opacity = o.toFixed(3); p.m.style.visibility = o < .01 ? 'hidden' : 'visible'; p.m.style.transform = `translate3d(${x.toFixed(2)}px,${yy.toFixed(2)}px,0) rotate(${r.toFixed(3)}deg) scale(${k.toFixed(5)}) translate(-50%,-50%)`;
+      if (!hide) { const on = at1 > .004 && !done; p.b.style.visibility = on ? 'visible' : 'hidden'; p.b.style.opacity = at1.toFixed(3); if (on) p.b.style.transform = `translate3d(${x.toFixed(2)}px,${yy.toFixed(2)}px,0) rotate(${(r - p.r1).toFixed(3)}deg) scale(${(h / p.h1).toFixed(5)}) translate(${(p.c.x - p.x1).toFixed(2)}px,${(p.c.y - p.y1).toFixed(2)}px)`; }
+      const clear = hide ? 1 : ease(.84, .985, u); p.fog.style.opacity = (1 - clear).toFixed(3); p.fog.style.visibility = clear > .995 ? 'hidden' : 'visible'; if (p.a._busy !== !done) { p.a._busy = !done; p.a.classList.toggle('busy', !done); }
       if (idle > .02 && y + vh > hd.top && y < p.mid) more = true;
     }
     return more;

@@ -121,4 +121,4 @@ ring:[
 {"n":"contest-1","id":"contest","r":0.799,"a":[350,896,179,224],"c":"0.285 0.039 222"},
 {"n":"stories-1","id":"stories","r":0.562,"a":[529,896,126,224],"c":"0.285 0.085 90"}
 ],
-atlas:[1024, 1120],feed:["old-sigma:1", "contest", "lifehack", "geometry", "six", "old-sigma:2", "=", "quotes:1", "cashback", "valentine", "old-sigma:3", "love", "results", "old-sigma:4", "old-sigma:5"],cut:{"classic": [583, 820, 104], "grinder": [628, 820, 104], "steam": [820, 674, 104], "vacuum": [451, 820, 104], "cyclone": [729, 806, 104]}};
+atlas:[1024, 1120],feed:["old-sigma:1", "contest", "lifehack", "geometry", "six", "old-sigma:2", "=", "quotes:1", "cashback", "valentine", "old-sigma:3", "love", "results", "old-sigma:4", "old-sigma:5"],cut:{"classic": [583, 820, 104], "grinder": [628, 820, 104], "steam": [536, 468, 104], "vacuum": [451, 820, 104], "cyclone": [729, 806, 104]}};
