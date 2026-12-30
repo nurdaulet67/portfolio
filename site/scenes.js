@@ -58,21 +58,20 @@ function cards(sec, head) {
     const o = sec.getBoundingClientRect(), h = head.getBoundingClientRect(), H = innerWidth < innerHeight * .85 ? HANG.tall : HANG.wide; this.head = { top: h.top + scrollY, h: h.height };
     /* размеры карточек без наклона под мышкой, по рядам */
     const box = a => { const r = a.getBoundingClientRect(), c = a.firstChild; return { a, x: r.left - o.left + c.offsetLeft - (c.offsetParent === a ? 0 : a.offsetLeft), y: r.top - o.top + c.offsetTop - (c.offsetParent === a ? 0 : a.offsetTop), w: c.offsetWidth, h: c.offsetHeight }; }, rows = []; [...grid.children].forEach(a => { const b = box(a), l = rows[rows.length - 1]; l && Math.abs(l[0].y - b.y) < 4 ? l.push(b) : rows.push([b]); });
-    /* ряд выше лежит поверх ряда ниже, товар проходит между ними */
-    rows.forEach((l, i) => l.forEach(b => b.a.style.zIndex = i < 5 ? 12 - i * 2 : ''));
+    /* первый ряд лежит поверх товаров, которые под него уходят */
+    rows.forEach((l, i) => l.forEach(b => b.a.style.zIndex = i ? '' : 12));
     for (const p of P) { const n = rows.findIndex(l => l.some(b => b.a === p.a)), c = rows[n].find(b => b.a === p.a), s = SEAT[p.id], [x, y, k, rot, deep] = H[p.id], page = o.top + scrollY;
-      Object.assign(p, { way: n === 0 ? 'top' : phone() ? 'hide' : 'under', c, x0: h.left - o.left + h.width * x, y0: h.top - o.top + h.height * y, h0: h.height * k, rot, deep, h1: c.h * s[2], r1: s[3] }); p.x1 = c.x + c.w * s[0] + p.h1 * p.r / 2; p.y1 = c.y + c.h * s[1] + p.h1 / 2; p.mid = page + c.y + c.h / 2; p.fly.style.zIndex = p.way === 'top' ? 14 : p.way === 'hide' ? 11 : 13 - n * 2;
+      Object.assign(p, { way: n ? 'hide' : 'top', c, x0: h.left - o.left + h.width * x, y0: h.top - o.top + h.height * y, h0: h.height * k, rot, deep, h1: c.h * s[2], r1: s[3] }); p.x1 = c.x + c.w * s[0] + p.h1 * p.r / 2; p.y1 = c.y + c.h * s[1] + p.h1 / 2; p.mid = page + c.y + c.h / 2; p.fly.style.zIndex = n ? 11 : 14;
       p.big = Math.max(p.h0, p.h1); p.m.style.height = p.big * (1 + p.edge) + 'px'; p.m.style.width = p.big * (p.r + p.edge) + 'px'; p.b.style.width = p.b.style.height = c.w + 'px';
-      if (n) { /* за какую карточку первого ряда зайти и из-под какого ряда выйти */
-        const f = rows[0].reduce((m, b) => Math.abs(b.x + b.w / 2 - p.x0) < Math.abs(m.x + m.w / 2 - p.x0) ? b : m), up = rows[n - 1][0]; p.hh = Math.min(p.h1, f.h * .8, f.w * .8 / p.r); p.xa = f.x + f.w / 2; p.ya = f.y + f.h / 2; p.xb = p.x1; p.yb = up.y + up.h - p.h1 * .52; p.first = page + f.y + f.h / 2; } if (p.m.src) fill(p); }
+      if (n) { /* за какую карточку первого ряда зайти: там товар и остаётся */
+        const f = rows[0].reduce((m, b) => Math.abs(b.x + b.w / 2 - p.x0) < Math.abs(m.x + m.w / 2 - p.x0) ? b : m); p.hh = Math.min(p.h1, f.h * .8, f.w * .8 / p.r); p.xa = f.x + f.w / 2; p.ya = f.y + f.h / 2; p.first = page + f.y + f.h / 2; } if (p.m.src) fill(p); }
   }, tick(y, vh, dt, now) {
     let more = false; const hd = this.head, rise = clamp((y + vh * .86 - hd.top) / (vh * .75)); if (y > vh * .2) later.splice(0).forEach(f => f());
     for (const p of P) {
-      const top = p.way === 'top', a = hd.top + hd.h * .5 - vh * .4, end = top ? p.mid - vh * (phone() ? .5 : .54) : p.way === 'hide' ? p.first - vh * .62 : p.mid - vh * .5, b = Math.max(end, a + 1), to = calm.matches ? 1 : clamp((y - a) / (b - a)); p.q += (to - p.q) * soft(dt, 7); if (Math.abs(to - p.q) > .0006) more = true;
-      const up = 1 - Math.pow(1 - clamp(rise * 1.5 - p.i * .09), 3), t = now / 1000 + p.i * 1.7, at = a + p.q * (b - a); let x, yy, h, r, e, u; /* u: последний отрезок, 0…1 */
-      if (top) { u = p.q; e = glide(clamp(u / .84)); x = mix(p.x0, p.x1, e); yy = mix(p.y0, p.y1, e); h = mix(p.h0, p.h1, e); r = mix(p.rot, p.r1, e) + Math.sin(e * Math.PI) * 8 * (p.i % 2 ? -1 : 1); }
-      else { const out = b - vh * .44, hid = p.way === 'hide' ? b : Math.max(a + vh * .2, Math.min(out - vh * .1, p.first - vh * .56)); e = glide(clamp((at - a) / Math.max(1, hid - a))); const g = p.way === 'hide' ? 0 : glide(clamp((at - hid) / Math.max(1, out - hid))), v = p.way === 'hide' ? 0 : glide(clamp((u = clamp((at - out) / (b - out))) / .8)); u = u || 0;
-        x = mix(mix(p.x0, p.xa, e), p.xb, g); yy = mix(mix(mix(p.y0, p.ya, e), p.yb, g), p.y1, v); h = mix(mix(p.h0, p.hh, e), p.h1, g); r = mix(mix(p.rot, 0, e), p.r1, g); }
+      const top = p.way === 'top', a = hd.top + hd.h * .5 - vh * .4, end = top ? p.mid - vh * (phone() ? .5 : .54) : p.first - vh * .62, b = Math.max(end, a + 1), to = calm.matches ? 1 : clamp((y - a) / (b - a)); p.q += (to - p.q) * soft(dt, 7); if (Math.abs(to - p.q) > .0006) more = true;
+      const up = 1 - Math.pow(1 - clamp(rise * 1.5 - p.i * .09), 3), t = now / 1000 + p.i * 1.7, u = p.q; let x, yy, h, r, e;
+      if (top) { e = glide(clamp(u / .84)); x = mix(p.x0, p.x1, e); yy = mix(p.y0, p.y1, e); h = mix(p.h0, p.h1, e); r = mix(p.rot, p.r1, e) + Math.sin(e * Math.PI) * 8 * (p.i % 2 ? -1 : 1); }
+      else { e = glide(u); x = mix(p.x0, p.xa, e); yy = mix(p.y0, p.ya, e); h = mix(p.h0, p.hh, e); r = mix(p.rot, 0, e); }
       const idle = (1 - e) * (calm.matches ? 0 : 1); x += (mouse.x * 26 * p.deep + Math.cos(t * .7) * 5) * idle; yy += (1 - up) * vh * .55 * p.deep + (mouse.y * 16 * p.deep + Math.sin(t) * 10) * idle; r += Math.sin(t * .8) * 1.8 * idle;
       /* встал на место: сначала проступает кусок самой карточки, потом тает вырезка, потом карточка наводится на резкость */
       const k = h / p.big, hide = p.way === 'hide', at1 = hide ? 0 : ease(.72, .84, u), o = up * (hide ? e > .999 ? 0 : 1 : 1 - ease(.82, .92, u)), done = hide || u > .992; p.m.style.opacity = o.toFixed(3); p.m.style.visibility = o < .01 ? 'hidden' : 'visible'; p.m.style.transform = `translate3d(${x.toFixed(2)}px,${yy.toFixed(2)}px,0) rotate(${r.toFixed(3)}deg) scale(${k.toFixed(5)}) translate(-50%,-50%)`;
